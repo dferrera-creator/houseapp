@@ -9,6 +9,7 @@ test('finanzas: agregar un pago, marcarlo, editarlo y quitarlo, sin desbordar', 
   await newHousehold(page, 'Elena');
   await goTo(page, t.nav.finance);
   await expect(page.getByRole('heading', { level: 1, name: t.finance.title })).toBeVisible();
+  await page.getByRole('navigation', { name: t.finance.tabs.label }).getByRole('link', { name: t.finance.tabs.bills }).click();
   await expect(page.getByText(t.finance.empty)).toBeVisible();
 
   await page.getByRole('button', { name: t.finance.add }).click();
@@ -99,4 +100,58 @@ test('tareas: crear, marcar hecha, aparecer en el correo del plan, y reto famili
   await page.getByRole('button', { name: t.chores.challenge.close }).click();
   await page.getByRole('dialog').getByRole('button', { name: t.chores.challenge.close }).click();
   await expect(page.getByText(t.chores.challenge.none)).toBeVisible();
+});
+
+test('finanzas: ingresos en verde, gastos en rojo, saldo y presupuesto', async ({ page }) => {
+  await newHousehold(page, 'Lucia');
+  await goTo(page, t.nav.finance);
+  const tabs = page.getByRole('navigation', { name: t.finance.tabs.label });
+  await expect(page.getByTestId('saldo')).toHaveText('$0');
+
+  const add = async (kind: 'income' | 'expense', amount: string, category: string, note: string) => {
+    await page.getByRole('button', { name: t.finance.addMove }).click();
+    const d = page.getByRole('dialog', { name: t.finance.addMoveTitle });
+    await d.getByLabel(t.finance.moveKind[kind]).check({ force: true });
+    await d.getByLabel(t.finance.moveFields.amount).fill(amount);
+    await d.getByLabel(t.finance.moveFields.category).selectOption({ label: category });
+    await d.getByLabel(t.finance.moveFields.note).fill(note);
+    await d.getByRole('button', { name: t.finance.moveSave }).click();
+    await expect(d).toBeHidden();
+  };
+  await add('income', '5000', t.finance.categories.salario, 'Quincena');
+  await add('expense', '1200', t.finance.categories.despensa, 'Súper');
+  await add('expense', '300.50', t.finance.categories.ocio, 'Cine');
+
+  await expect(page.getByTestId('total-ingresos')).toHaveText('+$5,000');
+  await expect(page.getByTestId('total-gastos')).toHaveText('−$1,500.50');
+  await expect(page.getByTestId('saldo')).toHaveText('+$3,499.50');
+  await expect(page.getByTestId('total-ingresos')).toHaveClass(/text-nopal-texto/);
+  await expect(page.getByTestId('total-gastos')).toHaveClass(/text-jamaica-texto/);
+  await expect(page.getByRole('img', { name: /Gráfica de gastos/ })).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+
+  // Presupuesto: límite menor al gasto → aviso de excedido.
+  await page.getByRole('button', { name: t.finance.budget.set }).click();
+  const b = page.getByRole('dialog', { name: t.finance.budget.title });
+  await b.getByLabel(t.finance.moveFields.category).selectOption({ label: t.finance.categories.despensa });
+  await b.getByLabel(t.finance.budget.field).fill('1000');
+  await b.getByRole('button', { name: t.finance.budget.save }).click();
+  await expect(b).toBeHidden();
+  await expect(page.getByText(t.finance.budget.over.replace('{amount}', '$200'))).toBeVisible();
+
+  // Movimientos: lista con signo, edición y borrado.
+  await tabs.getByRole('link', { name: t.finance.tabs.moves }).click();
+  await expect(page.getByText('Cine')).toBeVisible();
+  await page.getByRole('button', { name: /Quitar Ocio/ }).click();
+  await page.getByRole('dialog', { name: t.finance.moveRemoveTitle }).getByRole('button', { name: t.finance.remove }).click();
+  await expect(page.getByText('Cine')).toHaveCount(0);
+  await tabs.getByRole('link', { name: t.finance.tabs.summary }).click();
+  await expect(page.getByTestId('total-gastos')).toHaveText('−$1,200');
+
+  // Validación: monto inválido.
+  await page.getByRole('button', { name: t.finance.addMove }).click();
+  const bad = page.getByRole('dialog', { name: t.finance.addMoveTitle });
+  await bad.getByLabel(t.finance.moveFields.amount).fill('mucho');
+  await bad.getByRole('button', { name: t.finance.moveSave }).click();
+  await expect(bad.getByText(t.finance.errors.amount)).toBeVisible();
 });

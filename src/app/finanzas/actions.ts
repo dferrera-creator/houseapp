@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { getMyHousehold } from '@/lib/household';
 import { createClient } from '@/lib/db/server';
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, parseAmount } from '@/lib/presupuesto/summary';
 
 export type ReciboState = { error?: string; ok?: boolean };
 
@@ -86,4 +87,84 @@ export async function deshacerPago(billId: string, dueDate: string): Promise<voi
   const supabase = await createClient();
   await supabase.from('bill_payments').delete().eq('bill_id', billId).eq('due_date', dueDate);
   refresh();
+}
+
+/* ---------- Movimientos y presupuesto ---------- */
+
+
+const movimientoSchema = z.object({
+  kind: z.enum(['income', 'expense']),
+  amount: z.string(),
+  category: z.string(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  note: z.string().trim().max(120),
+});
+
+function refreshMoney() {
+  revalidatePath('/finanzas');
+}
+
+/** Crea (id = null) o edita un movimiento. */
+export async function guardarMovimiento(id: string | null, _prev: ReciboState, formData: FormData): Promise<ReciboState> {
+  const t = await getTranslations('finance.errors');
+  const parsed = movimientoSchema.safeParse({
+    kind: formData.get('kind'),
+    amount: String(formData.get('amount') ?? ''),
+    category: String(formData.get('category') ?? ''),
+    date: String(formData.get('date') ?? ''),
+    note: String(formData.get('note') ?? ''),
+  });
+  if (!parsed.success) return { error: parsed.error.issues.some((i) => i.path[0] === 'date') ? t('date') : t('generic') };
+  const v = parsed.data;
+  const cents = parseAmount(v.amount);
+  if (cents === null) return { error: t('amount') };
+  const allowed: readonly string[] = v.kind === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+  if (!allowed.includes(v.category)) return { error: t('category') };
+  if (Number.isNaN(new Date(`${v.date}T12:00:00Z`).getTime())) return { error: t('date') };
+  const { household } = await getMyHousehold();
+  if (!household) return { error: t('generic') };
+  if (household.myRole === 'staff') return { error: t('forbidden') };
+  const row = { kind: v.kind, amount_cents: cents, category: v.category, occurred_on: v.date, note: v.note === '' ? null : v.note };
+  const supabase = await createClient();
+  if (id === null) {
+    const { error } = await supabase.from('transactions').insert({ ...row, household_id: household.id });
+    if (error) return { error: error.code === '42501' ? t('forbidden') : t('generic') };
+  } else {
+    const { data, error } = await supabase.from('transactions').update(row).eq('id', id).select('id');
+    if (error || !data || data.length === 0) return { error: error?.code === '42501' ? t('forbidden') : t('generic') };
+  }
+  refreshMoney();
+  return { ok: true };
+}
+
+export async function quitarMovimiento(id: string): Promise<void> {
+  if (!z.string().uuid().safeParse(id).success) return;
+  const supabase = await createClient();
+  await supabase.from('transactions').delete().eq('id', id);
+  refreshMoney();
+}
+
+/** Define o cambia el límite mensual de una categoría de gasto; vacío lo quita. */
+export async function guardarPresupuesto(_prev: ReciboState, formData: FormData): Promise<ReciboState> {
+  const t = await getTranslations('finance.errors');
+  const category = String(formData.get('category') ?? '');
+  if (!(EXPENSE_CATEGORIES as readonly string[]).includes(category)) return { error: t('category') };
+  const raw = String(formData.get('limit') ?? '').trim();
+  const { household } = await getMyHousehold();
+  if (!household) return { error: t('generic') };
+  if (household.myRole === 'staff') return { error: t('forbidden') };
+  const supabase = await createClient();
+  if (raw === '') {
+    await supabase.from('budgets').delete().eq('category', category);
+  } else {
+    const cents = parseAmount(raw);
+    if (cents === null) return { error: t('limit') };
+    const { data: existing } = await supabase.from('budgets').select('category').eq('household_id', household.id).eq('category', category).maybeSingle();
+    const { error } = existing
+      ? await supabase.from('budgets').update({ limit_cents: cents, updated_at: new Date().toISOString() }).eq('category', category)
+      : await supabase.from('budgets').insert({ household_id: household.id, category, limit_cents: cents });
+    if (error) return { error: error.code === '42501' ? t('forbidden') : t('generic') };
+  }
+  refreshMoney();
+  return { ok: true };
 }

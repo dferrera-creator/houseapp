@@ -17,12 +17,12 @@ export type ReciboInicial = {
 
 const CATALOG = ['luz', 'agua', 'gas', 'internet', 'telefono', 'renta', 'colegiatura', 'streaming'] as const;
 
-export function ReciboDialog({ initial, trigger, triggerLabel, title }: { initial: ReciboInicial; trigger: string; triggerLabel?: string; title: string }) {
+export function ReciboDialog({ initial, trigger, triggerLabel, title, variant = 'secundario' }: { initial: ReciboInicial; trigger: string; triggerLabel?: string; title: string; variant?: 'secundario' | 'accion' }) {
   const tc = useTranslations('common');
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secundario" onClick={() => setOpen(true)} aria-label={triggerLabel}>
+      <Button variant={variant} onClick={() => setOpen(true)} aria-label={triggerLabel}>
         {trigger}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={title} closeLabel={tc('close')}>

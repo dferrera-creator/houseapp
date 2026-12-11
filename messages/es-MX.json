@@ -554,7 +554,7 @@
   },
   "finance": {
     "title": "Finanzas",
-    "lead": "Solo los pagos que se repiten: servicios, renta, colegiatura. No hay que capturar gastos.",
+    "lead": "Ingresos, gastos y pagos que se repiten, en un solo lugar.",
     "readOnly": "Solo el administrador y los integrantes ven las finanzas.",
     "monthlyTotal": "Aproximado al mes: {amount}",
     "withoutAmount": "{count, plural, one {# pago sin monto no se suma.} other {# pagos sin monto no se suman.}}",
@@ -628,13 +628,94 @@
     },
     "errors": {
       "name": "Escribe el nombre del pago, de 1 a 80 caracteres.",
-      "amount": "Escribe el monto solo con números, por ejemplo 450 o 450.50.",
+      "amount": "Escribe el monto solo con números mayores a cero, por ejemplo 450 o 450.50.",
       "day": "El día del mes va de 1 a 31.",
       "month": "Elige el mes.",
       "remind": "Los días de anticipación van de 0 a 14.",
       "forbidden": "Solo el administrador y los integrantes pueden cambiar las finanzas.",
-      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
-    }
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo.",
+      "date": "Elige una fecha válida.",
+      "category": "Elige una categoría que corresponda al tipo de movimiento.",
+      "limit": "Escribe el límite con números, por ejemplo 3000, o déjalo vacío para quitarlo."
+    },
+    "tabs": {
+      "label": "Secciones de finanzas",
+      "summary": "Resumen",
+      "moves": "Movimientos",
+      "bills": "Pagos recurrentes"
+    },
+    "month": {
+      "prev": "Mes anterior",
+      "next": "Mes siguiente",
+      "label": "{month}"
+    },
+    "income": "Ingresos",
+    "expense": "Gastos",
+    "balance": "Saldo",
+    "balanceHint": {
+      "positive": "Entró más de lo que salió.",
+      "negative": "Salió más de lo que entró.",
+      "zero": "Entró y salió lo mismo."
+    },
+    "signIncome": "Ingreso de {amount}",
+    "signExpense": "Gasto de {amount}",
+    "addMove": "Agregar movimiento",
+    "addMoveTitle": "Nuevo movimiento",
+    "editMoveTitle": "Editar movimiento",
+    "moveEditAria": "Editar {what}",
+    "moveRemoveAria": "Quitar {what}",
+    "moveRemoveTitle": "¿Quitar este movimiento?",
+    "moveRemoveConfirm": "Se quita de {month} y el saldo se recalcula.",
+    "moveKind": {
+      "label": "Tipo",
+      "income": "Ingreso",
+      "expense": "Gasto"
+    },
+    "moveFields": {
+      "amount": "Monto en pesos",
+      "category": "Categoría",
+      "date": "Fecha",
+      "note": "Nota (opcional)"
+    },
+    "moveSave": "Guardar movimiento",
+    "movesEmpty": "Todavía no hay movimientos en {month}. Registra un ingreso o un gasto para ver tu saldo.",
+    "summaryEmpty": "Sin gastos en {month}. Cuando registres uno, aquí verás en qué se va el dinero.",
+    "spentBy": "Gastos por categoría",
+    "donutLabel": "Gráfica de gastos por categoría de {month}",
+    "donutCenter": "Gastos",
+    "budget": {
+      "title": "Presupuesto del mes",
+      "set": "Definir presupuesto",
+      "edit": "Cambiar presupuesto",
+      "setTitle": "Presupuesto de {category}",
+      "field": "Límite al mes en pesos",
+      "hint": "Déjalo vacío para quitar el límite.",
+      "save": "Guardar presupuesto",
+      "none": "Sin límite",
+      "of": "{spent} de {limit}",
+      "left": "Te quedan {amount}",
+      "over": "Te pasaste por {amount}",
+      "near": "Vas cerca del límite",
+      "okLabel": "Dentro del presupuesto",
+      "progress": "Avance del presupuesto de {category}",
+      "pickCategory": "Elige una categoría con gastos o define un límite"
+    },
+    "categories": {
+      "salario": "Salario",
+      "extra": "Ingreso extra",
+      "regalo": "Regalo",
+      "otro_ingreso": "Otro ingreso",
+      "despensa": "Despensa",
+      "hogar": "Hogar",
+      "servicios": "Servicios",
+      "transporte": "Transporte",
+      "salud": "Salud",
+      "educacion": "Educación",
+      "ocio": "Ocio",
+      "mascotas": "Mascotas",
+      "otro_gasto": "Otro gasto"
+    },
+    "bills": "Tus pagos recurrentes"
   },
   "chores": {
     "title": "Tareas",
