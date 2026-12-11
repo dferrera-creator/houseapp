@@ -30,27 +30,51 @@ export async function POST(request: Request) {
   if (!household || household.myRole === 'staff')
     return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
-  const context = await buildContext(await createClient(), household);
-  const client = new Anthropic();
-  const stream = client.messages.stream(
-    {
-      model: MODEL,
-      max_tokens: 1024,
-      system: systemPrompt(context),
-      messages: parsed.data.messages,
-    },
-    { signal: request.signal },
-  );
+  let events: AsyncIterable<Anthropic.MessageStreamEvent>;
+  try {
+    const context = await buildContext(await createClient(), household);
+    // Sin streaming en el cuerpo todavía: si la API rechaza la petición (clave, modelo, saldo) falla aquí y se informa.
+    events = await new Anthropic().messages.create(
+      {
+        model: MODEL,
+        max_tokens: 1024,
+        system: systemPrompt(context),
+        messages: parsed.data.messages,
+        stream: true,
+      },
+      { signal: request.signal },
+    );
+  } catch (e) {
+    console.error(
+      '[asistente] falló la petición',
+      e instanceof Error ? `${e.name}: ${e.message}` : e,
+    );
+    const status = e instanceof Anthropic.APIError ? e.status : undefined;
+    const error =
+      status === 401
+        ? 'auth'
+        : status === 404
+          ? 'model'
+          : status === 429 || status === 529
+            ? 'busy'
+            : 'failed';
+    return NextResponse.json({ error }, { status: 502 });
+  }
 
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
-    start(controller) {
-      stream.on('text', (text) => controller.enqueue(encoder.encode(text)));
-      stream.on('error', () => controller.error(new Error('stream-failed')));
-      stream.on('end', () => controller.close());
-    },
-    cancel() {
-      stream.abort();
+    async start(controller) {
+      try {
+        for await (const ev of events) {
+          if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') {
+            controller.enqueue(encoder.encode(ev.delta.text));
+          }
+        }
+        controller.close();
+      } catch (e) {
+        console.error('[asistente] se cortó la respuesta', e instanceof Error ? e.message : e);
+        controller.error(e);
+      }
     },
   });
   return new Response(body, {
