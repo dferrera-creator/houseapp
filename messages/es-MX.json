@@ -230,7 +230,8 @@
     "calendar": "Calendario",
     "pantry": "Despensa",
     "finance": "Finanzas",
-    "chores": "Tareas"
+    "chores": "Tareas",
+    "assistant": "Asistente"
   },
   "days": {
     "0": "Domingo",
@@ -708,6 +709,33 @@
         "forbidden": "Solo el administrador y los integrantes pueden cambiar el reto.",
         "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
       }
+    }
+  },
+  "assistant": {
+    "title": "Asistente",
+    "lead": "Pregúntame por tu lista, tu calendario o tu despensa. Por ahora solo consulto: no cambio nada.",
+    "open": "Preguntar al asistente",
+    "close": "Cerrar asistente",
+    "openFull": "Abrir completo",
+    "logLabel": "Conversación con el asistente",
+    "empty": "¿En qué te ayudo con la casa?",
+    "suggestions": {
+      "one": "¿Qué falta por comprar?",
+      "two": "¿Qué tenemos esta semana en el calendario?",
+      "three": "Sugiere una cena con lo que hay en la despensa"
+    },
+    "you": "Tú",
+    "assistantName": "Asistente",
+    "thinking": "Pensando…",
+    "inputLabel": "Tu pregunta",
+    "send": "Enviar",
+    "clear": "Borrar conversación",
+    "errors": {
+      "unavailable": "El asistente no está disponible por ahora.",
+      "rate-limit": "Vas muy rápido. Espera un momento e inténtalo de nuevo.",
+      "no-session": "Tu sesión terminó. Vuelve a entrar.",
+      "forbidden": "Tu cuenta no tiene acceso al asistente.",
+      "failed": "No pudimos obtener una respuesta. Inténtalo de nuevo."
     }
   }
 }

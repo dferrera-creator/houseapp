@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { signOut } from '@/app/entrar/actions';
+import { AsistenteFlotante } from '@/components/asistente/AsistenteFlotante';
 import { Button } from '@/components/ui';
+import { getSessionUser } from '@/lib/auth/server';
+import { createClient } from '@/lib/db/server';
 
 /** Marco de las pantallas: nombre de la app, navegación (con hogar) y salir. */
 export async function AppShell({
@@ -12,12 +15,23 @@ export async function AppShell({
 }: {
   children: React.ReactNode;
   signedIn?: boolean;
-  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar' | 'finanzas' | 'tareas';
+  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar' | 'finanzas' | 'tareas' | 'asistente';
   /** El personal de apoyo no ve Finanzas. */
   role?: 'admin' | 'member' | 'staff';
 }) {
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
+  // El asistente es para administración e integrantes; el personal de apoyo solo usa la lista.
+  let showAssistant = false;
+  if (signedIn && (await getSessionUser())) {
+    const { data } = await (await createClient())
+      .from('household_members')
+      .select('role')
+      .order('created_at', { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    showAssistant = Boolean(data) && data!.role !== 'staff';
+  }
   const links = [
     { id: 'plan' as const, href: '/plan', label: tn('plan') },
     { id: 'lista' as const, href: '/lista', label: tn('list') },
@@ -25,6 +39,7 @@ export async function AppShell({
     { id: 'finanzas' as const, href: '/finanzas', label: tn('finance') },
     { id: 'tareas' as const, href: '/tareas', label: tn('chores') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },
+    ...(showAssistant ? [{ id: 'asistente' as const, href: '/asistente', label: tn('assistant') }] : []),
   ].filter((l) => !(l.id === 'finanzas' && role === 'staff'));
   return (
     <>
@@ -57,6 +72,7 @@ export async function AppShell({
       <main id="contenido" className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 lg:max-w-5xl lg:px-8">
         {children}
       </main>
+      {showAssistant && <AsistenteFlotante />}
     </>
   );
 }
