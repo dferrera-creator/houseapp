@@ -23,6 +23,18 @@ Fuente de verdad: `supabase/migrations/20261214000100_hogares.sql`. Las pruebas 
 | Cambiar el rol de alguien (`set_member_role`) | sí, nunca a `admin` | no | no |
 | Crear, ver o revocar invitaciones | sí | no | no |
 
+### Fase 1: onboarding, lista y semana
+
+| Dato | Administrador | Integrante | Personal de apoyo |
+|---|---|---|---|
+| Respuestas del onboarding (`onboarding_answers`) | ver | ver | no |
+| Lista y artículos (`shopping_lists`, `shopping_items`) | ver, crear, editar, borrar | ver, crear, editar, borrar | solo ver |
+| Eventos (`events`) | ver, crear, editar, borrar | ver, crear, editar, borrar | solo ver |
+| Armar la primera semana (`save_onboarding`) | sí, una sola vez | no | no |
+| Medición (`product_events`) | solo por `track_event` | solo por `track_event` | solo por `track_event` |
+
+Editar su propia edad o nombre: cada quien en su registro; el administrador en todos. Al quitar a un integrante, sus eventos se quedan sin dueño (`on delete set null`).
+
 Hogar ajeno: ninguna lectura ni escritura, para ningún rol. Sin sesión (`anon`): sin acceso a las tablas; solo `get_invitation_preview`.
 
 ## Cómo está construido
