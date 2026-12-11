@@ -41,7 +41,11 @@ export function Chat({ compact = false }: { compact?: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView?.({ block: 'end' }), [messages]);
+  useEffect(() => {
+    // Sin devolver nada: React llama al valor que devuelve un efecto al limpiarlo, y algunos
+    // navegadores o extensiones hacen que scrollIntoView devuelva algo que no es una función.
+    endRef.current?.scrollIntoView?.({ block: 'end' });
+  }, [messages]);
 
   async function send(text: string) {
     const content = text.trim();
