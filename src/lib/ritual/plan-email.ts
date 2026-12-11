@@ -6,6 +6,8 @@ export type PlanSnapshot = {
   cultural: { date: string; name: string }[];
   /** Pagos que vencen en la semana (sin montos). Opcional: planes anteriores no lo traen. */
   bills?: { date: string; name: string }[];
+  /** Tareas de la semana. Opcional: planes anteriores no lo traen. */
+  chores?: { date: string; title: string; who: string }[];
 };
 
 type Tr = (key: string, values?: Record<string, string | number>) => string;
@@ -54,6 +56,11 @@ export function buildPlanEmail(
     for (const c of snap.cultural.filter((x) => x.date === d)) textParts.push(`* ${c.name}`);
     for (const e of snap.events.filter((x) => x.date === d)) textParts.push(`- ${e.label} ${e.title} (${e.who})`);
   }
+  const chores = snap.chores ?? [];
+  if (chores.length > 0) {
+    textParts.push('', t('email.choresTitle').toUpperCase());
+    for (const c of chores) textParts.push(`- ${dayLabel(c.date)}: ${c.title} (${c.who})`);
+  }
   const bills = snap.bills ?? [];
   if (bills.length > 0) {
     textParts.push('', t('email.billsTitle').toUpperCase());
@@ -83,6 +90,9 @@ export function buildPlanEmail(
           ...snap.events.filter((x) => x.date === d).map((e) => li(`${e.label} ${e.title} (${e.who})`)),
         ].join('')}</ul>`,
     ),
+    ...(chores.length > 0
+      ? [h(t('email.choresTitle')), `<ul style="margin:0;padding-left:20px">${chores.map((c) => li(`${dayLabel(c.date)}: ${c.title} (${c.who})`)).join('')}</ul>`]
+      : []),
     ...(bills.length > 0
       ? [h(t('email.billsTitle')), `<ul style="margin:0;padding-left:20px">${bills.map((b) => li(`${dayLabel(b.date)}: ${b.name}`)).join('')}</ul>`]
       : []),

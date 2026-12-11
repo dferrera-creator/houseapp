@@ -79,3 +79,13 @@ describe('correo con pagos de la semana', () => {
     expect(m.text).not.toContain('BILLSTITLE');
   });
 });
+
+describe('correo con tareas de la semana', () => {
+  const t = (k: string, v?: Record<string, string | number>) => (v ? `${k} ${JSON.stringify(v)}` : k);
+  const snap = { household: 'Casa', weekStart: '2027-03-08', items: [], events: [], cultural: [], chores: [{ date: '2027-03-09', title: 'Basura', who: 'Ana' }] };
+  it('lista las tareas con responsable', () => {
+    const m = buildPlanEmail(snap, 'Ana', t, (d) => d, 'semana');
+    expect(m.text).toContain('- 2027-03-09: Basura (Ana)');
+    expect(m.html).toContain('2027-03-09: Basura (Ana)');
+  });
+});

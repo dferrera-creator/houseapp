@@ -15,6 +15,8 @@ export type SnapshotInput = {
   events: Occurrence[];
   /** Pagos de la semana: solo nombre y fecha, nunca montos. */
   bills?: { date: string; name: string }[];
+  /** Tareas de la semana (sin saber si ya se hicieron: el plan es una foto del domingo). */
+  chores?: { date: string; title: string; member_id: string | null }[];
   members: MemberLite[];
   /** Año actual en la zona del hogar; sirve para saber quién es menor de edad. */
   year: number;
@@ -56,6 +58,15 @@ export function buildSnapshots(input: SnapshotInput): { full: PlanSnapshot; scru
       who: e.member_id ? (byId.get(e.member_id)?.display_name ?? t('calendar.everyone')) : t('calendar.everyone'),
     })),
     cultural: culturalForWeek(parseYmd(input.weekStart)).map((c) => ({ date: c.date, name: t(`cultural.${c.id}`) })),
+    ...(input.chores && input.chores.length > 0
+      ? {
+          chores: input.chores.map((c) => ({
+            date: c.date,
+            title: c.title,
+            who: c.member_id ? (byId.get(c.member_id)?.display_name ?? t('calendar.everyone')) : t('calendar.everyone'),
+          })),
+        }
+      : {}),
     ...(input.bills && input.bills.length > 0 ? { bills: input.bills.map((b) => ({ date: b.date, name: b.name })) } : {}),
   };
 
@@ -66,6 +77,15 @@ export function buildSnapshots(input: SnapshotInput): { full: PlanSnapshot; scru
   const kidIds = new Set(kids.map((k) => k.id));
   const scrubbed: PlanSnapshot = {
     ...full,
+    ...(full.chores
+      ? {
+          chores: full.chores.map((c, idx) => ({
+            ...c,
+            title: scrub(c.title),
+            who: input.chores![idx]!.member_id && kidIds.has(input.chores![idx]!.member_id!) ? generic : scrub(c.who),
+          })),
+        }
+      : {}),
     ...(full.bills ? { bills: full.bills.map((b) => ({ ...b, name: scrub(b.name) })) } : {}),
     items: full.items.map((i) => ({ ...i, name: scrub(i.name), quantity: i.quantity ? scrub(i.quantity) : null })),
     events: full.events.map((e, idx) => ({

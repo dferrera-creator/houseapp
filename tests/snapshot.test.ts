@@ -79,3 +79,20 @@ describe('pagos de la semana en la instantánea', () => {
     expect('bills' in buildSnapshots({ ...base, bills: [] }).full).toBe(false);
   });
 });
+
+describe('tareas de la semana en la instantánea', () => {
+  const base = { household: 'Casa', weekStart: '2027-03-08', tz: 'America/Mexico_City', items: [], events: [], members: [{ id: 'k', display_name: 'Luna Pérez', birth_year: 2018 }, { id: 'a', display_name: 'Ana', birth_year: 1985 }], year: 2027, t: (k: string) => k };
+  it('guarda quién y oculta al menor en la versión pública', () => {
+    const { full, scrubbed } = buildSnapshots({ ...base, chores: [
+      { date: '2027-03-09', title: 'Basura', member_id: 'k' },
+      { date: '2027-03-10', title: 'Trastes de Luna', member_id: 'a' },
+      { date: '2027-03-11', title: 'Regar', member_id: null },
+    ] });
+    expect(full.chores?.map((c) => c.who)).toEqual(['Luna Pérez', 'Ana', 'calendar.everyone']);
+    expect(scrubbed.chores?.map((c) => c.who)).toEqual(['share.aKid', 'Ana', 'calendar.everyone']);
+    expect(JSON.stringify(scrubbed.chores)).not.toContain('Luna');
+  });
+  it('sin tareas no agrega la llave', () => {
+    expect('chores' in buildSnapshots({ ...base, chores: [] }).full).toBe(false);
+  });
+});
