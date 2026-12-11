@@ -1,15 +1,16 @@
 import { useId } from 'react';
 import { cn } from './cn';
 
-export type TextFieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id'> & {
+export type TextFieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   hint?: string;
   /** Qué pasó y cómo arreglarlo. */
   error?: string;
 };
 
-export function TextField({ label, hint, error, className, ...rest }: TextFieldProps) {
-  const id = useId();
+export function TextField({ label, hint, error, className, id: idProp, ...rest }: TextFieldProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   return (
