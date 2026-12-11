@@ -839,7 +839,10 @@
       "rate-limit": "Vas muy rápido. Espera un momento e inténtalo de nuevo.",
       "no-session": "Tu sesión terminó. Vuelve a entrar.",
       "forbidden": "Tu cuenta no tiene acceso al asistente.",
-      "failed": "No pudimos obtener una respuesta. Inténtalo de nuevo."
+      "failed": "No pudimos obtener una respuesta. Inténtalo de nuevo.",
+      "auth": "La clave de la IA no es válida. Avisa a quien administra la app.",
+      "model": "El modelo de IA configurado no existe. Avisa a quien administra la app.",
+      "busy": "La IA está saturada. Inténtalo en un minuto."
     }
   },
   "pets": {
