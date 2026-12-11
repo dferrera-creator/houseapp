@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<title>Tablero de marca · Casa en orden</title>
+<style>
+  @font-face { font-family: 'Bricolage'; src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: 'Instrument'; src: url('../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+  :root {
+    --pino:#0F4C45; --cempasuchil:#F5A524; --papel:#F7F9F7; --agua:#DDEFEA; --tinta:#14201E; --niebla:#5A6B68;
+    --jamaica:#C8394A; --nopal:#1F7A52; --jamaica-texto:#A82E3E; --nopal-texto:#1A6B47;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1600px; background: var(--papel); color: var(--tinta); font-family: 'Instrument', sans-serif; }
+  .lamina { position: relative; width: 1200px; height: 1600px; padding: 72px 80px; display: grid; grid-template-rows: auto auto auto auto auto 1fr; row-gap: 48px; overflow: hidden; }
+  .t { font-family: 'Bricolage', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+  .apoyo { color: var(--niebla); font-size: 15px; line-height: 1.45; }
+
+  header { display: flex; justify-content: space-between; align-items: end; }
+  header h1 { font-size: 64px; line-height: 1; color: var(--pino); }
+  header p { text-align: right; }
+
+  /* Proporción 60 / 30 / 10 */
+  .prop { display: grid; grid-template-columns: 60fr 30fr 7fr 3fr; height: 96px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--pino); }
+  .prop > div { display: flex; align-items: end; padding: 12px 14px; font-size: 14px; }
+  .prop .p1 { background: var(--papel); } .prop .p2 { background: var(--agua); }
+  .prop .p3 { background: var(--pino); color: var(--papel); padding: 12px 8px; } .prop .p4 { background: var(--cempasuchil); }
+  .prop-notas { display: grid; grid-template-columns: 60fr 30fr 10fr; margin-top: 10px; }
+
+  /* Franjas de color */
+  .franjas { display: grid; grid-template-columns: repeat(8, 1fr); height: 300px; border-radius: 12px; overflow: hidden; }
+  .franja { display: flex; flex-direction: column; justify-content: space-between; padding: 18px 14px; }
+  .franja .n { font-family: 'Bricolage'; font-weight: 700; font-size: 22px; line-height: 1.05; }
+  .franja .h { font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .franja .u { font-size: 13px; line-height: 1.35; }
+  .franja.borde { box-shadow: inset 0 0 0 1.5px var(--pino); }
+
+  /* Integrantes */
+  .integrantes { display: grid; grid-template-columns: 250px 1fr; column-gap: 40px; align-items: center; }
+  .integrantes h2, .reglas h2, .tipo h2, .pares h2 { font-size: 26px; line-height: 1.1; color: var(--pino); margin-bottom: 8px; }
+  .miembros { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 14px; }
+  .miembro { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .miembro .punto { width: 34px; height: 34px; border-radius: 50%; }
+  .miembro .bloque { width: 100%; border-radius: 10px; padding: 10px 12px; color: #fff; font-weight: 600; font-size: 15px; }
+  .miembro .hex { font-size: 12px; color: var(--niebla); font-variant-numeric: tabular-nums; }
+
+  /* Reglas de uso */
+  .reglas { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 40px; }
+  .demo { height: 150px; border-radius: 12px; background: var(--agua); display: flex; align-items: center; justify-content: center; margin: 14px 0 12px; position: relative; overflow: hidden; }
+  .btn { font-family: 'Instrument'; font-weight: 600; font-size: 17px; padding: 13px 24px; border-radius: 12px; }
+  .btn.acc { background: var(--cempasuchil); color: var(--tinta); }
+  .btn.pri { background: var(--pino); color: var(--papel); }
+  .btn.sec { border: 2px solid var(--pino); color: var(--pino); }
+  .demo .fila { display: flex; gap: 12px; }
+  .mal { background: var(--cempasuchil); width: 100%; height: 100%; display: flex; align-items: flex-start; justify-content: flex-start; padding: 18px 20px; }
+  .mal span { font-weight: 600; color: var(--tinta); }
+  .mal::after { content: ''; position: absolute; left: -10%; right: -10%; top: 62%; height: 3px; background: var(--jamaica-texto); transform: rotate(-10deg); }
+  .foco { width: 210px; height: 52px; border-radius: 12px; background: var(--papel); display: flex; align-items: center; padding: 0 16px; outline: 3px solid var(--pino); outline-offset: 3px; font-size: 16px; }
+
+  /* Pares y tipografía */
+  .pie { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 56px; align-self: end; }
+  .pares-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .par { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .par .aa { font-family: 'Bricolage'; font-weight: 700; font-size: 30px; line-height: 1; }
+  .par .r { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tipo .muestra { font-family: 'Bricolage'; font-weight: 700; font-size: 56px; line-height: 1; color: var(--tinta); margin: 10px 0 12px; }
+  .tipo .cuerpo { font-size: 17px; line-height: 1.55; max-width: 44ch; }
+  .tipo .escala { margin-top: 14px; color: var(--niebla); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <header>
+    <h1 class="t">Casa en orden</h1>
+    <p class="apoyo">Tablero de marca<br />Paleta, proporciones y reglas de uso</p>
+  </header>
+
+  <section aria-label="Proporción">
+    <div class="prop">
+      <div class="p1">Papel</div><div class="p2">Agua</div><div class="p3"></div><div class="p4"></div>
+    </div>
+    <div class="prop-notas apoyo"><span>60 % fondo</span><span>30 % superficies</span><span>10 % acento</span></div>
+  </section>
+
+  <section class="franjas" id="franjas" aria-label="Colores"></section>
+
+  <section class="integrantes">
+    <div>
+      <h2 class="t">Colores de integrantes</h2>
+      <p class="apoyo">El punto marca; el relleno oscuro sostiene texto blanco. El nombre siempre va en tinta al lado.</p>
+    </div>
+    <div class="miembros" id="miembros"></div>
+  </section>
+
+  <section class="reglas">
+    <div>
+      <h2 class="t">Un solo botón cempasúchil</h2>
+      <div class="demo"><div class="fila"><span class="btn acc">Enviar plan</span><span class="btn sec">Revisar</span></div></div>
+      <p class="apoyo">Texto tinta. El resto de acciones usa pino.</p>
+    </div>
+    <div>
+      <h2 class="t">Nunca como fondo grande</h2>
+      <div class="demo"><div class="mal"><span>Fondo completo</span></div></div>
+      <p class="apoyo">El cempasúchil es luz puntual, no superficie.</p>
+    </div>
+    <div>
+      <h2 class="t">Foco visible</h2>
+      <div class="demo"><div class="foco">Correo</div></div>
+      <p class="apoyo">Contorno de 3 px en pino; en papel sobre fondos pino.</p>
+    </div>
+  </section>
+
+  <section class="pie">
+    <div class="pares">
+      <h2 class="t">Contraste AA verificado</h2>
+      <p class="apoyo">Cada par permitido llega a 4.5:1 o más; una prueba automática lo vigila.</p>
+      <div class="pares-grid" id="pares"></div>
+    </div>
+    <div class="tipo">
+      <h2 class="t">Tipografía</h2>
+      <p class="muestra">Bricolage Grotesque</p>
+      <p class="cuerpo">Instrument Sans para el texto: verbos claros, mayúsculas de oración y líneas de menos de 80 caracteres.</p>
+      <p class="escala">13 · 17 · 21 · 24 · 31 · 36–56 px</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const lum = (h) => { h = h.replace('#',''); const c = [0,2,4].map(i => parseInt(h.slice(i,i+2),16)/255).map(x => x <= .03928 ? x/12.92 : ((x+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+  const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+  const P = Object.fromEntries(['pino','cempasuchil','papel','agua','tinta','niebla','jamaica','nopal','jamaica-texto','nopal-texto'].map(k => [k, getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim()]));
+
+  const bandas = [
+    ['Pino','pino','Primario'], ['Cempasúchil','cempasuchil','Acción'], ['Papel','papel','Fondo'], ['Agua','agua','Superficie'],
+    ['Tinta','tinta','Texto'], ['Niebla','niebla','Texto de apoyo'], ['Jamaica','jamaica','Alerta'], ['Nopal','nopal','Éxito'],
+  ];
+  document.getElementById('franjas').innerHTML = bandas.map(([n,k,u]) => {
+    const bg = P[k]; const fg = ratio(bg, P.tinta) >= ratio(bg, P.papel) ? P.tinta : P.papel;
+    const borde = (k === 'papel') ? ' borde' : '';
+    return `<div class="franja${borde}" style="background:${bg};color:${fg}"><span class="n">${n}</span><span><span class="h">${bg.toUpperCase()}</span><br><span class="u">${u}</span></span></div>`;
+  }).join('');
+
+  const M = [['#3E7CB1','#356A97'],['#8A5FBF','#7B4FB0'],['#D9663B','#B4512C'],['#2A9D8F','#1F7F73'],['#B5578C','#A14A7C'],['#6B7F3A','#5C6E32']];
+  const nombres = ['Ana','Luis','Sofía','Rosa','Mateo','Inés'];
+  document.getElementById('miembros').innerHTML = M.map(([m,r],i) => `<div class="miembro"><span class="punto" style="background:${m}"></span><span class="bloque" style="background:${r}">${nombres[i]}</span><span class="hex">${m} · ${r}</span></div>`).join('');
+
+  const pares = [['tinta','papel'],['niebla','papel'],['pino','papel'],['tinta','cempasuchil'],['jamaica','papel'],['nopal','papel'],['jamaica-texto','agua'],['nopal-texto','agua']];
+  document.getElementById('pares').innerHTML = pares.map(([f,b]) => `<div class="par" style="background:${P[b]};color:${P[f]};${b==='papel'?'box-shadow:inset 0 0 0 1.5px '+P.pino:''}"><span class="aa">Aa</span><span class="r">${ratio(P[f],P[b]).toFixed(1)}:1</span></div>`).join('');
+</script>
+</body>
+</html>
