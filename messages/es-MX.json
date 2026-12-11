@@ -442,5 +442,36 @@
     "nochebuena": "Nochebuena",
     "navidad": "Navidad",
     "fin_anio": "Fin de año"
+  },
+  "plan": {
+    "title": "El plan del domingo",
+    "progress": "Paso {step} de {total}",
+    "weekOf": "Semana del {from} al {to}",
+    "steps": {
+      "list": "Revisa la lista",
+      "calendar": "Revisa la semana",
+      "send": "Envía el plan"
+    },
+    "listLead": "Armamos la lista con lo que quedó pendiente y lo que marcaste como \"Siempre\". Quita lo que no necesites y agrega lo que falte.",
+    "calendarLead": "Estos son los eventos de la semana que viene. Agrega o cambia lo que haga falta.",
+    "sendLead": "Esto es lo que recibirá tu familia.",
+    "summaryList": "{n, plural, =0 {Lista vacía} one {# artículo en la lista} other {# artículos en la lista}}",
+    "summaryEvents": "{n, plural, =0 {Sin eventos} one {# evento} other {# eventos}} en la semana",
+    "recipientsTitle": "Quién lo recibe",
+    "recipientsNone": "Nadie tiene correo todavía. Agrega correos en Integrantes para que el plan les llegue.",
+    "noEmail": "Sin correo: {names}. Agrega su correo en Integrantes.",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "send": "Enviar plan",
+    "sent": "Plan enviado",
+    "sentTo": "Llegó a {n, plural, one {# persona} other {# personas}}: {names}.",
+    "sentNobody": "Guardamos el plan, pero nadie tiene correo todavía.",
+    "onlyAdmin": "Solo el administrador envía el plan.",
+    "again": "Volver a enviar",
+    "errors": {
+      "forbidden": "Solo el administrador puede enviar el plan.",
+      "mail": "El plan se guardó, pero no pudimos enviar el correo a {names}. Inténtalo de nuevo en un momento.",
+      "generic": "No pudimos enviar el plan. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }

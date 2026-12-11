@@ -16,7 +16,7 @@ export async function AppShell({
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
   const links = [
-    { id: 'semana' as const, href: '/semana', label: tn('plan') },
+    { id: 'plan' as const, href: '/plan', label: tn('plan') },
     { id: 'lista' as const, href: '/lista', label: tn('list') },
     { id: 'calendario' as const, href: '/calendario', label: tn('calendar') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },

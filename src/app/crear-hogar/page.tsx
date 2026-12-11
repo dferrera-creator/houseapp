@@ -6,7 +6,7 @@ import { CrearHogarForm } from './CrearHogarForm';
 
 export default async function CrearHogarPage() {
   const { household } = await getMyHousehold();
-  if (household) redirect('/semana');
+  if (household) redirect('/plan');
   const t = await getTranslations('createHousehold');
   return (
     <AppShell signedIn>
