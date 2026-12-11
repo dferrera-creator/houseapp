@@ -8,6 +8,7 @@ import { sendMails } from '@/lib/mail';
 import { addDays, parseYmd, todayInTz } from '@/lib/onboarding/time';
 import { itemsOf, loadWeekEvents } from '@/lib/ritual/data';
 import { buildPlanEmail } from '@/lib/ritual/plan-email';
+import { loadWeekBills } from '@/lib/finanzas/data';
 import { buildSnapshots } from '@/lib/ritual/snapshot';
 import { ymdKey } from '@/lib/ritual/week';
 import { ensureLink } from '@/lib/share/link';
@@ -53,6 +54,7 @@ export async function enviarPlan(_prev: EnviarState, formData: FormData): Promis
     .maybeSingle();
   const items = list ? await itemsOf(supabase, list.id) : [];
   const events = await loadWeekEvents(supabase, household.id, start, tz);
+  const bills = await loadWeekBills(supabase, household.id, parsed.data.week);
   const tr0 = (k: string) => t(k as never);
   const { full: snapshot, scrubbed } = buildSnapshots({
     household: household.name,
@@ -60,6 +62,7 @@ export async function enviarPlan(_prev: EnviarState, formData: FormData): Promis
     tz,
     items,
     events,
+    bills,
     members: household.members,
     year: todayInTz(new Date(), tz).y,
     t: tr0,

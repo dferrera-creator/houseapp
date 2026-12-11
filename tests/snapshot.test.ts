@@ -66,3 +66,16 @@ describe('buildSnapshots', () => {
     expect(scrubbed.events[0]!.who).toBe('Mateo');
   });
 });
+
+describe('pagos de la semana en la instantánea', () => {
+  const base = { household: 'Casa', weekStart: '2027-03-08', tz: 'America/Mexico_City', items: [], events: [], members: [{ id: 'k', display_name: 'Luna Pérez', birth_year: 2018 }], year: 2027, t: (k: string) => k };
+  it('incluye nombre y fecha, nunca monto, y limpia nombres de menores en la versión pública', () => {
+    const { full, scrubbed } = buildSnapshots({ ...base, bills: [{ date: '2027-03-10', name: 'Colegiatura de Luna' }] });
+    expect(full.bills).toEqual([{ date: '2027-03-10', name: 'Colegiatura de Luna' }]);
+    expect(scrubbed.bills?.[0]?.name).not.toContain('Luna');
+    expect(JSON.stringify(full)).not.toMatch(/amount|cents/);
+  });
+  it('sin pagos no agrega la llave', () => {
+    expect('bills' in buildSnapshots({ ...base, bills: [] }).full).toBe(false);
+  });
+});

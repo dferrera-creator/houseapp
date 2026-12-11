@@ -48,6 +48,18 @@ export async function PlanVista({ plan }: { plan: PlanSnapshot }) {
           </div>
         ))}
       </section>
+      {plan.bills && plan.bills.length > 0 && (
+        <section aria-labelledby="vista-pagos" className="mt-8">
+          <h2 id="vista-pagos" className="text-titulo-3">
+            {t('share.billsTitle')}
+          </h2>
+          <ul className="mt-2 list-disc ps-6">
+            {plan.bills.map((b, i) => (
+              <li key={i}>{t('share.billLine', { day: dayLabel(b.date), name: b.name })}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

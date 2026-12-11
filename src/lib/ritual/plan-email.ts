@@ -4,6 +4,8 @@ export type PlanSnapshot = {
   items: { name: string; quantity: string | null; store: 'tianguis' | 'super' }[];
   events: { date: string; label: string; title: string; who: string }[];
   cultural: { date: string; name: string }[];
+  /** Pagos que vencen en la semana (sin montos). Opcional: planes anteriores no lo traen. */
+  bills?: { date: string; name: string }[];
 };
 
 type Tr = (key: string, values?: Record<string, string | number>) => string;
@@ -52,6 +54,11 @@ export function buildPlanEmail(
     for (const c of snap.cultural.filter((x) => x.date === d)) textParts.push(`* ${c.name}`);
     for (const e of snap.events.filter((x) => x.date === d)) textParts.push(`- ${e.label} ${e.title} (${e.who})`);
   }
+  const bills = snap.bills ?? [];
+  if (bills.length > 0) {
+    textParts.push('', t('email.billsTitle').toUpperCase());
+    for (const b of bills) textParts.push(`- ${dayLabel(b.date)}: ${b.name}`);
+  }
   if (link) textParts.push('', t('email.viewLink', { url: link }));
   textParts.push('', t('email.footer', { household: snap.household }));
 
@@ -76,6 +83,9 @@ export function buildPlanEmail(
           ...snap.events.filter((x) => x.date === d).map((e) => li(`${e.label} ${e.title} (${e.who})`)),
         ].join('')}</ul>`,
     ),
+    ...(bills.length > 0
+      ? [h(t('email.billsTitle')), `<ul style="margin:0;padding-left:20px">${bills.map((b) => li(`${dayLabel(b.date)}: ${b.name}`)).join('')}</ul>`]
+      : []),
     link
       ? `<p style="margin-top:20px"><a href="${esc(link)}" style="color:#0F4C45;font-weight:bold">${esc(t('email.viewLinkText'))}</a></p>`
       : '',

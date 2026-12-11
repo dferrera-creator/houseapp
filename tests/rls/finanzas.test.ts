@@ -29,6 +29,13 @@ describe('finanzas: lectura', () => {
       expect((await s.run('select id from public.bill_payments')).rows).toHaveLength(who === 'aAdmin' || who === 'aMember' ? 1 : 0);
     });
   });
+  it('el servicio (avisos automáticos) sí lee recibos y pagos', async () => {
+    await bills();
+    await as(actors.service, async (s) => {
+      expect((await s.run('select id from public.recurring_bills')).rows).toHaveLength(2);
+      expect((await s.run('select id from public.bill_payments')).error).toBeNull();
+    });
+  });
   it('anónimo no lee', async () => {
     await as(actors.anon, async (s) => {
       expect((await s.run('select 1 from public.recurring_bills')).error).toMatch(/^42501/);
