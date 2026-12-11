@@ -231,7 +231,9 @@
     "pantry": "Despensa",
     "finance": "Finanzas",
     "chores": "Tareas",
-    "assistant": "Asistente"
+    "assistant": "Asistente",
+    "pets": "Mascotas",
+    "more": "Más"
   },
   "days": {
     "0": "Domingo",

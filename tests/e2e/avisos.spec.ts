@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { addDays, todayInTz, ymdToString, zonedTimeToUtc } from '../../src/lib/onboarding/time';
 import { planTargetWeek } from '../../src/lib/ritual/week';
-import { newHousehold, t, waitForMail } from './helpers';
+import { newHousehold, t, waitForMail, goTo } from './helpers';
 
 const noOverflow = (p: import('@playwright/test').Page) => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar al desactivarlo', async ({ page, browser }) => {
   const adminEmail = await newHousehold(page, 'Rosa', { kids: [{ name: 'Sofía', age: 7 }] });
-  await page.getByRole('link', { name: t.nav.plan }).click();
+  await goTo(page, t.nav.plan);
   await page.getByRole('link', { name: t.plan.continue }).click();
   await expect(page.getByRole('heading', { level: 1, name: t.plan.steps.calendar })).toBeVisible();
   await page.getByRole('button', { name: t.calendar.add }).click();
@@ -85,7 +85,7 @@ test('el envío automático del domingo y el resumen del lunes salen una sola ve
   expect((await cron(sundayNight, 'incorrecta-incorrecta-1')).status()).toBe(401);
 
   // Un evento en la semana que se planea.
-  await page.getByRole('link', { name: t.nav.plan }).click();
+  await goTo(page, t.nav.plan);
   await page.getByRole('link', { name: t.plan.continue }).click();
   await page.getByRole('button', { name: t.calendar.add }).click();
   const dialog = page.getByRole('dialog', { name: t.calendar.addTitle });

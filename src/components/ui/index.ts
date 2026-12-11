@@ -8,3 +8,7 @@ export { Notice } from './Notice';
 export { ToastProvider, useToast } from './Toast';
 export { Dialog } from './Dialog';
 export { SubmitButton } from './SubmitButton';
+export { Icon } from './Icon';
+export type { IconName } from './Icon';
+export { Card, IconBadge, Pill, PageHeader, TINTS } from './Card';
+export type { Tint } from './Card';

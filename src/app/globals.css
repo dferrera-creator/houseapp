@@ -28,7 +28,7 @@
 
   /* Ancho máximo de lectura: menos de 80 caracteres por línea. */
   --medida: 66ch;
-  --radio: 0.75rem;
+  --radio: 1rem;
 }
 
 @theme inline {

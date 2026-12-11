@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { newHousehold, t, uniqueEmail, waitForMail } from './helpers';
+import { newHousehold, t, uniqueEmail, waitForMail, goTo } from './helpers';
 
 /**
  * Criterio de salida de la fase 2: completar y enviar el plan en ≤ 10 minutos.
@@ -15,7 +15,7 @@ test('el administrador completa y envía el plan del domingo, y le llega a la fa
 
   // Preparación (no cuenta en el ritual): Luis, sin cuenta, recibe el plan en el correo que le agregan.
   const luisEmail = uniqueEmail('luis');
-  await page.getByRole('link', { name: t.nav.members }).click();
+  await goTo(page, t.nav.members);
   await expect(page.getByRole('heading', { level: 1, name: 'Casa Rosa' })).toBeVisible();
   await page.waitForLoadState('networkidle');
   await page.getByRole('textbox', { name: t.household.memberName }).fill('Luis');
@@ -36,7 +36,7 @@ test('el administrador completa y envía el plan del domingo, y le llega a la fa
     await fn();
   };
 
-  await tap(() => page.getByRole('link', { name: t.nav.plan }).click());
+  await tap(() => goTo(page, t.nav.plan));
   await expect(page.getByRole('heading', { level: 1, name: t.plan.steps.list })).toBeVisible();
   // Paso 1: la lista ya viene llena; se quita un artículo y se agrega uno.
   const removeFirst = page.getByRole('button', { name: /^Quitar .+/ }).first();
@@ -83,7 +83,7 @@ test('el administrador completa y envía el plan del domingo, y le llega a la fa
 
 test('la lista de la semana siguiente parte de la anterior: lo comprado no vuelve, lo pendiente y "Siempre" sí', async ({ page }) => {
   await newHousehold(page, 'Ines');
-  await page.getByRole('link', { name: t.nav.list }).click();
+  await goTo(page, t.nav.list);
   await expect(page.getByRole('heading', { level: 1, name: t.list.title })).toBeVisible();
 
   const boxes = page.getByRole('checkbox');
@@ -96,7 +96,7 @@ test('la lista de la semana siguiente parte de la anterior: lo comprado no vuelv
   await expect(page.getByRole('button', { name: t.list.alwaysToggleOff.replace('{name}', always) })).toBeVisible();
   await expect(page.getByText(/^2 de \d+ comprados$/)).toBeVisible();
 
-  await page.getByRole('link', { name: t.nav.plan }).click();
+  await goTo(page, t.nav.plan);
   await expect(page.getByRole('heading', { level: 1, name: t.plan.steps.list })).toBeVisible();
   const has = (name: string) => page.getByRole('checkbox', { name: t.list.check.replace('{name}', name) });
   await expect(has(pending)).toBeVisible();
@@ -107,7 +107,7 @@ test('la lista de la semana siguiente parte de la anterior: lo comprado no vuelv
 
 test('un evento semanal se repite en las semanas siguientes y se quita con confirmación', async ({ page }) => {
   await newHousehold(page, 'Eva');
-  await page.getByRole('link', { name: t.nav.calendar }).click();
+  await goTo(page, t.nav.calendar);
   await page.getByRole('button', { name: t.calendar.add }).click();
   const dialog = page.getByRole('dialog', { name: t.calendar.addTitle });
   await dialog.getByLabel(t.calendar.fieldTitle).fill('Natación');

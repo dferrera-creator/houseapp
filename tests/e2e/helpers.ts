@@ -75,7 +75,7 @@ export async function answerOnboarding(page: Page, opts: { kids?: { name: string
 export async function createHouseholdReady(page: Page, householdName: string, yourName: string) {
   await createHousehold(page, householdName, yourName);
   await answerOnboarding(page);
-  await page.getByRole('link', { name: t.nav.members }).click();
+  await goTo(page, t.nav.members);
   await expect(page.getByRole('heading', { level: 1, name: householdName })).toBeVisible();
 }
 
@@ -103,4 +103,12 @@ export async function newHousehold(page: Page, who: string, opts: Parameters<typ
   await createHousehold(page, `Casa ${who}`, who);
   await answerOnboarding(page, opts);
   return email;
+}
+
+/** Va a un destino del menú: en móvil algunos viven dentro de "Más". */
+export async function goTo(page: Page, name: string) {
+  const nav = page.getByRole('navigation', { name: t.nav.label });
+  const link = nav.getByRole('link', { name, exact: true });
+  if ((await link.count()) === 0) await nav.getByText(t.nav.more, { exact: true }).click();
+  await link.click();
 }

@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { addDays, todayInTz, weekday, ymdToString } from '../../src/lib/onboarding/time';
-import { newHousehold, t, waitForMail } from './helpers';
+import { newHousehold, t, waitForMail, goTo } from './helpers';
 
 const noOverflow = (p: Page) => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 const today = () => todayInTz(new Date(), 'America/Mexico_City');
 
 test('finanzas: agregar un pago, marcarlo, editarlo y quitarlo, sin desbordar', async ({ page }) => {
   await newHousehold(page, 'Elena');
-  await page.getByRole('link', { name: t.nav.finance }).click();
+  await goTo(page, t.nav.finance);
   await expect(page.getByRole('heading', { level: 1, name: t.finance.title })).toBeVisible();
   await expect(page.getByText(t.finance.empty)).toBeVisible();
 
@@ -52,7 +52,7 @@ test('finanzas: agregar un pago, marcarlo, editarlo y quitarlo, sin desbordar', 
 
 test('tareas: crear, marcar hecha, aparecer en el correo del plan, y reto familiar', async ({ page }) => {
   const email = await newHousehold(page, 'Mario');
-  await page.getByRole('link', { name: t.nav.chores }).click();
+  await goTo(page, t.nav.chores);
   await expect(page.getByRole('heading', { level: 1, name: t.chores.title })).toBeVisible();
   await expect(page.getByText(t.chores.empty)).toBeVisible();
 
@@ -88,14 +88,14 @@ test('tareas: crear, marcar hecha, aparecer en el correo del plan, y reto famili
   expect(await noOverflow(page)).toBe(true);
 
   // La tarea sale en el correo del plan.
-  await page.getByRole('link', { name: t.nav.plan }).click();
+  await goTo(page, t.nav.plan);
   await page.getByRole('link', { name: t.plan.continue }).click();
   await page.getByRole('link', { name: t.plan.continue }).click();
   await page.getByRole('button', { name: t.plan.send }).click();
   await expect(page.getByText(t.plan.sent, { exact: true })).toBeVisible();
   expect(await waitForMail(email, 'Sacar la basura')).toContain('Sacar la basura');
 
-  await page.getByRole('link', { name: t.nav.chores }).click();
+  await goTo(page, t.nav.chores);
   await page.getByRole('button', { name: t.chores.challenge.close }).click();
   await page.getByRole('dialog').getByRole('button', { name: t.chores.challenge.close }).click();
   await expect(page.getByText(t.chores.challenge.none)).toBeVisible();

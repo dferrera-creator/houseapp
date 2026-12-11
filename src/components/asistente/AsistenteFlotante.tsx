@@ -14,7 +14,7 @@ export function AsistenteFlotante() {
   if (pathname === '/asistente') return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2">
+    <div className="fixed right-4 bottom-20 z-40 lg:bottom-4 flex flex-col items-end gap-2">
       {open && (
         <section
           aria-label={t('title')}

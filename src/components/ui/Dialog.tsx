@@ -35,7 +35,7 @@ export function Dialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-base bg-papel p-6 text-tinta backdrop:bg-tinta/50"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-3xl bg-papel p-6 shadow-2xl text-tinta backdrop:bg-tinta/50"
     >
       <h2 id={titleId} className="text-titulo-3">
         {title}
