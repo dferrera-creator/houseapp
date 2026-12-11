@@ -1096,5 +1096,33 @@
       "forbidden": "Solo el administrador y los integrantes pueden cambiar las mascotas.",
       "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
     }
+  },
+  "bell": {
+    "title": "Avisos",
+    "button": "Abrir avisos",
+    "buttonUnread": "Abrir avisos, {count, plural, one {# sin leer} other {# sin leer}}",
+    "nine": "9+",
+    "markAll": "Marcar todo como leído",
+    "unread": "Sin leer",
+    "empty": {
+      "title": "Todo al día",
+      "body": "No hay pagos, tareas ni cuidados por atender."
+    },
+    "items": {
+      "billOverdue": "{name} venció hace {count, plural, one {# día} other {# días}}.",
+      "billToday": "{name} vence hoy.",
+      "billSoon": "{name} vence {count, plural, one {mañana} other {en # días}}.",
+      "petOverdue": "{pet}: {title} venció hace {count, plural, one {# día} other {# días}}.",
+      "petToday": "{pet}: {title} toca hoy.",
+      "petSoon": "{pet}: {title} toca {count, plural, one {mañana} other {en # días}}.",
+      "choreLate": "Quedó pendiente: {title}.",
+      "choreToday": "Hoy toca: {title}.",
+      "eventToday": "Hoy: {title}.",
+      "eventTodayAt": "Hoy a las {time}: {title}.",
+      "eventTomorrow": "Mañana: {title}.",
+      "eventTomorrowAt": "Mañana a las {time}: {title}.",
+      "budgetNear": "Vas en {pct}% del presupuesto de {cat}.",
+      "budgetOver": "Te pasaste del presupuesto de {cat} ({pct}%)."
+    }
   }
 }

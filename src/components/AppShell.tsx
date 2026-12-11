@@ -4,7 +4,9 @@ import { signOut } from '@/app/entrar/actions';
 import { AsistenteFlotante } from '@/components/asistente/AsistenteFlotante';
 import { Button, Icon, type IconName } from '@/components/ui';
 import { getSessionUser } from '@/lib/auth/server';
+import { Notificaciones } from '@/components/Notificaciones';
 import { createClient } from '@/lib/db/server';
+import { Suspense } from 'react';
 
 /** Marco de las pantallas: nombre de la app, navegación (con hogar) y salir. */
 export async function AppShell({
@@ -149,6 +151,11 @@ export async function AppShell({
             </details>
           </div>
         </nav>
+      )}
+      {current && signedIn && (
+        <Suspense fallback={null}>
+          <Notificaciones />
+        </Suspense>
       )}
       {showAssistant && <AsistenteFlotante />}
     </>

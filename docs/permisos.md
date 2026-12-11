@@ -104,3 +104,11 @@ Toda tabla con datos del hogar lleva `household_id`, RLS activado y políticas b
 |---|---|---|---|---|
 | `transactions`, `budgets` | leer y escribir | leer y escribir | nada | nada |
 | `pets`, `pet_records` | leer y escribir | leer y escribir | solo leer | nada |
+
+## Fase 9: notificaciones
+
+| Tabla | Quién | Qué |
+|---|---|---|
+| `notification_reads` | cada persona | lee, marca y borra solo sus propias filas; `user_id` lo pone la base (`auth.uid()`), no se puede falsificar |
+
+Los avisos no se guardan: se calculan con los datos que esa persona ya puede ver (el personal de apoyo no recibe avisos de finanzas ni de presupuesto).
