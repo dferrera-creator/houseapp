@@ -30,6 +30,8 @@ export async function POST(request: Request) {
   if (!household || household.myRole === 'staff')
     return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
+  // Señal propia: request.signal puede abortarse al leer el cuerpo y cancelaba la llamada a la API.
+  const abort = new AbortController();
   let events: AsyncIterable<Anthropic.MessageStreamEvent>;
   try {
     const context = await buildContext(await createClient(), household);
@@ -42,7 +44,7 @@ export async function POST(request: Request) {
         messages: parsed.data.messages,
         stream: true,
       },
-      { signal: request.signal },
+      { signal: abort.signal },
     );
   } catch (e) {
     console.error(
@@ -75,6 +77,9 @@ export async function POST(request: Request) {
         console.error('[asistente] se cortó la respuesta', e instanceof Error ? e.message : e);
         controller.error(e);
       }
+    },
+    cancel() {
+      abort.abort();
     },
   });
   return new Response(body, {
