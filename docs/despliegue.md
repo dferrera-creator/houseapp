@@ -36,3 +36,7 @@ Estimación: de 1.5 a 3 horas de construcción. Va como plan de sprint propio an
 ## Ruta rápida con Supabase (la que se usa hoy)
 
 `railway.json` ya no corre `scripts/migrate.mjs` antes de cada despliegue: ese script es para un Postgres común y, contra Supabase, intentaría recrear roles y el esquema `auth`. Con Supabase las migraciones se aplican aparte: `supabase link` + `supabase db push`, o pegando en el editor SQL de Supabase, en orden, los archivos de `supabase/migrations/`.
+
+## Aplicar todo de una vez en Supabase
+
+`supabase/todas-las-migraciones.sql` es la suma de `supabase/migrations/*.sql` en orden, para pegar en el editor SQL de un proyecto nuevo. Se regenera con `cat supabase/migrations/*.sql > supabase/todas-las-migraciones.sql` cada vez que se agrega una migración.
