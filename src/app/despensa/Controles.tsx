@@ -11,7 +11,7 @@ export function ProductoFila({ id, name, missing, canEdit }: { id: string; name:
   const [, start] = useTransition();
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1">
-      <span className="min-w-40 flex-1">
+      <span className="min-w-0 flex-1 basis-36">
         {name}
         <span className={`ms-2 text-ayuda ${isMissing ? 'font-semibold text-jamaica-texto' : 'text-niebla'}`}>
           {isMissing ? t('missing') : t('have')}

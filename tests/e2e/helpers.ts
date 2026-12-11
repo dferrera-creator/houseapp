@@ -78,3 +78,29 @@ export async function createHouseholdReady(page: Page, householdName: string, yo
   await page.getByRole('link', { name: t.nav.members }).click();
   await expect(page.getByRole('heading', { level: 1, name: householdName })).toBeVisible();
 }
+
+/** Espera un correo a `email` cuyo texto contenga `needle`; devuelve el texto. */
+export async function waitForMail(email: string, needle: string): Promise<string> {
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    const list = await (await fetch(`${MAIL}/api/v1/messages`)).json();
+    const matches = (list.messages ?? []).filter((m: { To: { Address: string }[] }) =>
+      m.To.some((x) => x.Address.toLowerCase() === email.toLowerCase()),
+    );
+    for (const msg of matches) {
+      const full = await (await fetch(`${MAIL}/api/v1/message/${msg.ID}`)).json();
+      if ((full.Text ?? '').includes(needle)) return full.Text as string;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  throw new Error(`No llegó a ${email} un correo con "${needle}"`);
+}
+
+/** Entra, crea el hogar y contesta el onboarding. Termina en la pantalla "Tu primera semana". */
+export async function newHousehold(page: Page, who: string, opts: Parameters<typeof answerOnboarding>[1] = {}) {
+  const email = uniqueEmail(who.toLowerCase());
+  await login(page, email, '/crear-hogar');
+  await createHousehold(page, `Casa ${who}`, who);
+  await answerOnboarding(page, opts);
+  return email;
+}

@@ -10,7 +10,7 @@ const variants: Record<ButtonVariant, string> = {
   accion: 'bg-cempasuchil text-tinta hover:brightness-95 active:brightness-90',
   primario: 'bg-pino text-papel hover:bg-pino/90 active:bg-pino/80 sobre-pino',
   secundario: 'bg-transparent text-pino border-2 border-pino hover:bg-agua active:bg-agua/70',
-  discreto: 'bg-transparent text-pino underline underline-offset-4 hover:bg-agua min-h-9 px-2',
+  discreto: 'bg-transparent text-pino underline underline-offset-4 hover:bg-agua !px-2',
 };
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {

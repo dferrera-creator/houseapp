@@ -14,10 +14,10 @@ export function ArticuloFila({ item, canEdit }: { item: Item; canEdit: boolean }
 
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1">
-      <label className="flex min-h-11 min-w-40 flex-1 cursor-pointer items-center gap-3">
+      <label className="flex min-h-11 min-w-0 flex-1 basis-36 cursor-pointer items-center gap-3">
         <input
           type="checkbox"
-          className="size-5 accent-pino"
+          className="size-5 shrink-0 accent-pino"
           checked={checked}
           disabled={!canEdit}
           aria-label={t('check', { name: item.name })}

@@ -26,7 +26,7 @@ export async function AppShell({
       <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
         <span className="font-titulo text-destacado font-bold text-pino">{t('appName')}</span>
         {current && (
-          <nav aria-label={tn('label')} className="order-last flex gap-1 sm:order-none">
+          <nav aria-label={tn('label')} className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto">
             {links.map((l) => (
               <Link
                 key={l.id}
