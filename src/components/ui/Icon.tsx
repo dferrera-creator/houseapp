@@ -22,6 +22,7 @@ const PATHS = {
   minus: ['M5 12h14'],
   chevronLeft: ['M14.5 6 8.5 12l6 6'],
   chevronRight: ['M9.5 6l6 6-6 6'],
+  play: ['M8.5 5.5v13l10.5-6.5z'],
   arrowUp: ['M12 19V6', 'M6.5 11.5 12 6l5.5 5.5'],
   arrowDown: ['M12 5v13', 'M6.5 12.5 12 18l5.5-5.5'],
   clock: [c(12, 12, 8.5), 'M12 7.5V12l3 2'],

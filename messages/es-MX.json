@@ -17,10 +17,123 @@
     "staff": "Personal de apoyo"
   },
   "home": {
-    "title": "El plan de tu hogar, en 10 minutos",
-    "lead": "Una lista de compras, una semana clara y un aviso para toda la familia.",
-    "cta": "Entrar",
-    "goToHousehold": "Ir a mi hogar"
+    "badge": "Para familias en México",
+    "title": "Tu casa en orden, en 10 minutos a la semana",
+    "lead": "Lista de compras, calendario, finanzas, tareas y mascotas en un solo lugar. Lo revisas el domingo y avisas a toda la familia.",
+    "cta": "Entrar a la app",
+    "watch": "Ver cómo funciona",
+    "noSignup": "Sin contraseña y sin registro. Empiezas en segundos.",
+    "limit": "Hay muchas entradas desde esta red. Espera un rato e inténtalo de nuevo.",
+    "haveAccount": "Ya tengo cuenta",
+    "goToHousehold": "Ir a mi hogar",
+    "hero": {
+      "week": "Tu semana",
+      "ready": "Lista",
+      "one": "Lista de compras armada",
+      "two": "Calendario revisado",
+      "three": "Pagos de la semana",
+      "sent": "Plan enviado a",
+      "family": "Toda la familia"
+    },
+    "how": {
+      "title": "Un ritual corto, cada domingo",
+      "lead": "Sin capturar cada compra ni depender de que todos usen la app.",
+      "one": {
+        "title": "Revisa la lista",
+        "body": "Ya viene armada con lo que quedó pendiente y lo que siempre compras."
+      },
+      "two": {
+        "title": "Mira la semana",
+        "body": "Eventos, pagos y tareas en un calendario claro."
+      },
+      "three": {
+        "title": "Avisa a la familia",
+        "body": "Envías el plan por correo o enlace. Nadie tiene que instalar nada."
+      }
+    },
+    "tour": {
+      "title": "Un vistazo a la app",
+      "lead": "Elige un módulo para ver cómo se ve.",
+      "label": "Módulos de la app",
+      "plan": {
+        "name": "Plan del domingo",
+        "title": "El plan de la semana",
+        "body": "Tres pasos cortos y la familia está al tanto."
+      },
+      "lista": {
+        "name": "Lista de compras",
+        "title": "Compras sin pensar",
+        "body": "Se arma sola y se divide por tianguis o súper."
+      },
+      "calendario": {
+        "name": "Calendario",
+        "title": "La semana de todos",
+        "body": "Mes, semana y día, con un color para cada integrante."
+      },
+      "finanzas": {
+        "name": "Finanzas",
+        "title": "Ingresos y gastos claros",
+        "body": "Ingresos en verde, gastos en rojo y un presupuesto por categoría."
+      },
+      "tareas": {
+        "name": "Tareas",
+        "title": "Quién hace qué",
+        "body": "Tareas por integrante y retos para la casa."
+      },
+      "mascotas": {
+        "name": "Mascotas",
+        "title": "Todo para tu mascota",
+        "body": "Vacunas, consultas, peso y próximos cuidados."
+      },
+      "mock": {
+        "done": "Listo",
+        "todo": "Pendiente",
+        "plan": {
+          "one": "Revisar la lista",
+          "two": "Revisar el calendario",
+          "three": "Enviar el plan"
+        },
+        "lista": {
+          "one": "Jitomate",
+          "two": "Cebolla",
+          "three": "Aguacates",
+          "four": "Limones",
+          "qty1": "2.5 kg",
+          "qty2": "1.5 kg",
+          "qty3": "8 piezas",
+          "qty4": "1 kg"
+        },
+        "finanzas": {
+          "income": "Ingresos",
+          "incomeAmount": "+$18,500",
+          "expense": "Gastos",
+          "expenseAmount": "−$12,340"
+        },
+        "tareas": {
+          "one": "Sacar la basura",
+          "two": "Lavar los trastes",
+          "three": "Regar las plantas"
+        },
+        "mascotas": {
+          "name": "Canela",
+          "soon": "Pronto",
+          "care": "Vacuna de la rabia",
+          "date": "12 de enero"
+        }
+      }
+    },
+    "video": {
+      "heading": "Mira el tutorial",
+      "lead": "Un recorrido corto para empezar con el pie derecho.",
+      "title": "Tutorial de Casa en orden",
+      "play": "Ver el tutorial",
+      "hint": "El video carga al tocarlo."
+    },
+    "final": {
+      "title": "Empieza hoy tu primer domingo en orden",
+      "lead": "Crea tu hogar en un minuto. Sin contraseña."
+    },
+    "footer": "Casa en orden · Hecha para familias en México"
   },
   "auth": {
     "title": "Entra con tu correo",
