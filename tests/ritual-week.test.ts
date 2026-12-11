@@ -70,3 +70,30 @@ describe('despensa: básicos', () => {
     for (const b of PANTRY_BASICS) expect((es.catalog as Record<string, string>)[b.id], b.id).toBeTruthy();
   });
 });
+
+import { CULTURAL_DATES, culturalForWeek } from '@/lib/ritual/cultural';
+
+describe('calendario cultural', () => {
+  it('cada fecha es válida, está en orden, sin repetirse, y tiene nombre en es-MX', () => {
+    const seen = new Set<string>();
+    let prev = '';
+    for (const c of CULTURAL_DATES) {
+      expect(c.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(new Date(`${c.date}T12:00:00Z`).getTime()), c.date).toBe(false);
+      expect(c.date >= prev, c.date).toBe(true);
+      prev = c.date;
+      expect(seen.has(`${c.id}${c.date}`)).toBe(false);
+      seen.add(`${c.id}${c.date}`);
+      expect((es.cultural as Record<string, string>)[c.id], c.id).toBeTruthy();
+    }
+  });
+  it('los feriados móviles caen en lunes y las celebraciones de domingo en domingo', () => {
+    const wd = (id: string) => new Date(`${CULTURAL_DATES.find((c) => c.id === id)!.date}T12:00:00Z`).getUTCDay();
+    expect([wd('constitucion'), wd('juarez'), wd('revolucion')]).toEqual([1, 1, 1]);
+    expect([wd('domingo_ramos'), wd('domingo_resurreccion'), wd('padre')]).toEqual([0, 0, 0]);
+  });
+  it('culturalForWeek devuelve solo los de esa semana', () => {
+    expect(culturalForWeek({ y: 2027, m: 11, d: 1 }).map((c) => c.id)).toEqual(['todos_santos', 'muertos']);
+    expect(culturalForWeek({ y: 2027, m: 7, d: 5 })).toEqual([]);
+  });
+});

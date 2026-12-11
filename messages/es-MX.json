@@ -408,6 +408,39 @@
       "range": "La hora de fin debe ser después de la de inicio.",
       "forbidden": "Solo el administrador y los integrantes pueden cambiar el calendario.",
       "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
-    }
+    },
+    "culturalTag": "Fecha cultural",
+    "culturalShow": "Mostrar fechas culturales",
+    "culturalHide": "Ocultar fechas culturales"
+  },
+  "cultural": {
+    "anio_nuevo": "Año Nuevo",
+    "reyes": "Día de Reyes",
+    "constitucion": "Día de la Constitución (feriado)",
+    "candelaria": "Día de la Candelaria",
+    "amor_amistad": "Día del Amor y la Amistad",
+    "bandera": "Día de la Bandera",
+    "juarez": "Natalicio de Benito Juárez (feriado)",
+    "domingo_ramos": "Domingo de Ramos",
+    "jueves_santo": "Jueves Santo",
+    "viernes_santo": "Viernes Santo",
+    "sabado_gloria": "Sábado de Gloria",
+    "domingo_resurreccion": "Domingo de Resurrección",
+    "dia_nino": "Día del Niño",
+    "trabajo": "Día del Trabajo",
+    "batalla_puebla": "Batalla de Puebla",
+    "madres": "Día de las Madres",
+    "maestro": "Día del Maestro",
+    "padre": "Día del Padre",
+    "grito": "Grito de Independencia",
+    "independencia": "Día de la Independencia",
+    "todos_santos": "Día de Todos los Santos",
+    "muertos": "Día de Muertos",
+    "revolucion": "Día de la Revolución (feriado)",
+    "guadalupe": "Día de la Virgen de Guadalupe",
+    "posadas": "Inicio de las posadas",
+    "nochebuena": "Nochebuena",
+    "navidad": "Navidad",
+    "fin_anio": "Fin de año"
   }
 }

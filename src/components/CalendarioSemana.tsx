@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { EventoDialog, QuitarEventoDialog } from '@/app/calendario/EventoDialog';
 import type { Member } from '@/lib/household';
+import type { CulturalDate } from '@/lib/ritual/cultural';
 import { weekDays, ymdKey, type Occurrence, type YMD } from '@/lib/ritual/week';
 
 /** Siete días con sus eventos, en color por integrante. Lo usan /calendario y el plan del domingo. */
@@ -11,6 +12,7 @@ export async function CalendarioSemana({
   tz,
   canEdit,
   today,
+  cultural = [],
 }: {
   start: YMD;
   events: Occurrence[];
@@ -18,8 +20,10 @@ export async function CalendarioSemana({
   tz: string;
   canEdit: boolean;
   today: YMD;
+  cultural?: CulturalDate[];
 }) {
   const t = await getTranslations('calendar');
+  const tcul = await getTranslations('cultural');
   const fmt = await getFormatter();
   const byId = new Map(members.map((m) => [m.id, m]));
   const people = members.map((m) => ({ id: m.id, name: m.display_name }));
@@ -27,7 +31,7 @@ export async function CalendarioSemana({
   const hhmm = (iso: string) =>
     new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
   const days = weekDays(start);
-  const noEvents = events.length === 0;
+  const noEvents = events.length === 0 && cultural.length === 0;
 
   return (
     <div>
@@ -42,6 +46,14 @@ export async function CalendarioSemana({
               <h3 className={`font-semibold ${isToday ? 'text-pino' : 'text-tinta'}`}>
                 {fmt.dateTime(new Date(`${key}T12:00:00Z`), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}
               </h3>
+              {cultural
+                .filter((c) => c.date === key)
+                .map((c) => (
+                  <p key={c.id} className="text-ayuda text-pino">
+                    <span className="font-semibold">{tcul(c.id)}</span>
+                    <span className="text-niebla">{` · ${t('culturalTag')}`}</span>
+                  </p>
+                ))}
               {list.length === 0 ? (
                 <p className="text-ayuda text-niebla">{t('freeDay')}</p>
               ) : (
