@@ -66,3 +66,12 @@ Toda tabla con datos del hogar lleva `household_id`, RLS activado y políticas b
 ## Cómo se prueba
 
 `pnpm test:rls` crea una base limpia, aplica un shim mínimo de Supabase (`tests/rls/supabase-shim.sql`: roles `anon`/`authenticated`, `auth.users`, `auth.uid()`) y todas las migraciones, y ejecuta cada caso con el rol y las claims de la persona. Variable: `RLS_ADMIN_URL` (por defecto `postgres://postgres:postgres@127.0.0.1:5432/postgres`).
+
+### Fase 3: enlace y avisos
+
+| Dato / función | Administrador | Integrante | Personal de apoyo | Anónimo |
+|---|---|---|---|---|
+| Enlaces (`share_links`), preferencias de avisos | ver; crear/desactivar/ajustar con funciones | no | no | no |
+| `get_shared_plan(hash)` | sí | sí | sí | sí, solo con token válido; devuelve la versión pública |
+| `notification_log` | no | no | no | no (solo servicio) |
+| `service_*` | no | no | no | no (solo `service_role`) |
