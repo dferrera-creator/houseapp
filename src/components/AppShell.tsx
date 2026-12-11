@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { signOut } from '@/app/entrar/actions';
+import { AsistenteFlotante } from '@/components/asistente/AsistenteFlotante';
 import { Button } from '@/components/ui';
+import { getSessionUser } from '@/lib/auth/server';
+import { createClient } from '@/lib/db/server';
 
 /** Marco de las pantallas: nombre de la app, navegación (con hogar) y salir. */
 export async function AppShell({
@@ -11,28 +14,47 @@ export async function AppShell({
 }: {
   children: React.ReactNode;
   signedIn?: boolean;
-  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar';
+  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar' | 'asistente';
 }) {
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
+  // El asistente es para administración e integrantes; el personal de apoyo solo usa la lista.
+  let showAssistant = false;
+  if (signedIn && (await getSessionUser())) {
+    const { data } = await (
+      await createClient()
+    )
+      .from('household_members')
+      .select('role')
+      .order('created_at', { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    showAssistant = Boolean(data) && data!.role !== 'staff';
+  }
   const links = [
     { id: 'plan' as const, href: '/plan', label: tn('plan') },
     { id: 'lista' as const, href: '/lista', label: tn('list') },
     { id: 'calendario' as const, href: '/calendario', label: tn('calendar') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },
+    ...(showAssistant
+      ? [{ id: 'asistente' as const, href: '/asistente', label: tn('assistant') }]
+      : []),
   ];
   return (
     <>
       <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
-        <span className="font-titulo text-destacado font-bold text-pino">{t('appName')}</span>
+        <span className="font-titulo text-destacado text-pino font-bold">{t('appName')}</span>
         {current && (
-          <nav aria-label={tn('label')} className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto">
+          <nav
+            aria-label={tn('label')}
+            className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto"
+          >
             {links.map((l) => (
               <Link
                 key={l.id}
                 href={l.href}
                 aria-current={current === l.id ? 'page' : undefined}
-                className={`inline-flex min-h-11 items-center rounded-base px-3 font-semibold text-pino ${
+                className={`rounded-base text-pino inline-flex min-h-11 items-center px-3 font-semibold ${
                   current === l.id ? 'bg-agua' : 'hover:bg-agua'
                 }`}
               >
@@ -49,9 +71,10 @@ export async function AppShell({
           </form>
         )}
       </header>
-      <main id="contenido" className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4">
+      <main id="contenido" className="mx-auto w-full max-w-3xl px-4 pt-4 pb-16">
         {children}
       </main>
+      {showAssistant && <AsistenteFlotante />}
     </>
   );
 }

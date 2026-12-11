@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SESSION_COOKIE, verifySession } from '@/lib/auth/session';
 
-const PRIVATE_PREFIXES = ['/hogar', '/crear-hogar', '/semana', '/bienvenida', '/lista', '/despensa', '/calendario', '/plan'];
+const PRIVATE_PREFIXES = ['/hogar', '/crear-hogar', '/semana', '/bienvenida', '/lista', '/despensa', '/calendario', '/plan', '/asistente'];
 
 export function proxy(request: NextRequest) {
   const user = verifySession(request.cookies.get(SESSION_COOKIE)?.value);
