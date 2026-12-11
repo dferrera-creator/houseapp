@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+/* Tokens de color: mantener en sincronía con src/styles/tokens.ts (lo verifica una prueba). */
+:root {
+  --pino: #0f4c45;
+  --cempasuchil: #f5a524;
+  --papel: #f7f9f7;
+  --agua: #ddefea;
+  --tinta: #14201e;
+  --niebla: #5a6b68;
+  --jamaica: #c8394a;
+  --nopal: #1f7a52;
+  --jamaica-texto: #a82e3e;
+  --nopal-texto: #1a6b47;
+
+  --integrante-1: #3e7cb1;
+  --integrante-2: #8a5fbf;
+  --integrante-3: #d9663b;
+  --integrante-4: #2a9d8f;
+  --integrante-5: #b5578c;
+  --integrante-6: #6b7f3a;
+  --integrante-1-relleno: #356a97;
+  --integrante-2-relleno: #7b4fb0;
+  --integrante-3-relleno: #b4512c;
+  --integrante-4-relleno: #1f7f73;
+  --integrante-5-relleno: #a14a7c;
+  --integrante-6-relleno: #5c6e32;
+
+  /* Ancho máximo de lectura: menos de 80 caracteres por línea. */
+  --medida: 66ch;
+  --radio: 1rem;
+}
+
+@theme inline {
+  --color-pino: var(--pino);
+  --color-cempasuchil: var(--cempasuchil);
+  --color-papel: var(--papel);
+  --color-agua: var(--agua);
+  --color-tinta: var(--tinta);
+  --color-niebla: var(--niebla);
+  --color-jamaica: var(--jamaica);
+  --color-nopal: var(--nopal);
+  --color-jamaica-texto: var(--jamaica-texto);
+  --color-nopal-texto: var(--nopal-texto);
+
+  --color-integrante-1: var(--integrante-1);
+  --color-integrante-2: var(--integrante-2);
+  --color-integrante-3: var(--integrante-3);
+  --color-integrante-4: var(--integrante-4);
+  --color-integrante-5: var(--integrante-5);
+  --color-integrante-6: var(--integrante-6);
+  --color-integrante-1-relleno: var(--integrante-1-relleno);
+  --color-integrante-2-relleno: var(--integrante-2-relleno);
+  --color-integrante-3-relleno: var(--integrante-3-relleno);
+  --color-integrante-4-relleno: var(--integrante-4-relleno);
+  --color-integrante-5-relleno: var(--integrante-5-relleno);
+  --color-integrante-6-relleno: var(--integrante-6-relleno);
+
+  --font-titulo: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-texto: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala tipográfica (razón ~1.25, base 17 px). */
+  --text-ayuda: 0.8125rem;
+  --text-ayuda--line-height: 1.4;
+  --text-cuerpo: 1.0625rem;
+  --text-cuerpo--line-height: 1.55;
+  --text-destacado: 1.3125rem;
+  --text-destacado--line-height: 1.4;
+  --text-titulo-3: 1.5rem;
+  --text-titulo-3--line-height: 1.25;
+  --text-titulo-2: 1.9375rem;
+  --text-titulo-2--line-height: 1.15;
+  --text-titulo-1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-titulo-1--line-height: 1.05;
+
+  --radius-base: var(--radio);
+}
+
+@layer base {
+  html {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--font-texto);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    /* Muescas y barras de iPhone/iPad: el contenido nunca queda debajo. */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    font-size: var(--text-cuerpo);
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    max-width: var(--medida);
+    text-wrap: pretty;
+  }
+
+  /* Foco visible con teclado: pino sobre claro, papel sobre pino. */
+  :focus-visible {
+    outline: 3px solid var(--pino);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .sobre-pino :focus-visible {
+    outline-color: var(--papel);
+  }
+}
+
+/* El movimiento solo responde a acciones; si la persona lo pide, se elimina. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
