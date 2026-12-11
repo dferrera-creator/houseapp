@@ -32,7 +32,7 @@ export function EventoDialog({
   trigger: string;
   triggerLabel?: string;
   title: string;
-  variant?: 'secundario' | 'discreto';
+  variant?: 'secundario' | 'discreto' | 'accion';
 }) {
   const tc = useTranslations('common');
   const [open, setOpen] = useState(false);

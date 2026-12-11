@@ -1,5 +1,5 @@
 import type { DbClient as SupabaseClient } from '@/lib/db/client';
-import { todayInTz, ymdToString } from '@/lib/onboarding/time';
+import { addDays, todayInTz, ymdToString, zonedTimeToUtc } from '@/lib/onboarding/time';
 import { mondayOf, planTargetWeek, type YMD } from '@/lib/ritual/week';
 
 export type Item = {
@@ -76,4 +76,20 @@ export async function sentWeeks(supabase: SupabaseClient, householdId: string): 
     .order('week_start', { ascending: false })
     .limit(60);
   return [...new Set((data ?? []).map((r) => r.week_start as string))];
+}
+
+/** Eventos de varias semanas seguidas (para la vista de mes), con los semanales ya repetidos. */
+export async function loadRangeEvents(supabase: SupabaseClient, householdId: string, start: YMD, weeks: number, tz: string) {
+  const from = weekRangeUtc(start, tz).from;
+  const last = addDays(start, 7 * weeks);
+  const to = zonedTimeToUtc(last, 0, 0, tz).toISOString();
+  const cols = 'id, title, starts_at, ends_at, all_day, member_id, recurrence';
+  const [inRange, weekly] = await Promise.all([
+    supabase.from('events').select(cols).eq('household_id', householdId).gte('starts_at', from).lt('starts_at', to),
+    supabase.from('events').select(cols).eq('household_id', householdId).eq('recurrence', 'weekly').lt('starts_at', to),
+  ]);
+  const byId = new Map<string, EventRow>();
+  for (const e of [...(inRange.data ?? []), ...(weekly.data ?? [])] as EventRow[]) byId.set(e.id, e);
+  const all = [...byId.values()];
+  return Array.from({ length: weeks }, (_, i) => eventsForWeek(all, addDays(start, 7 * i), tz)).flat();
 }

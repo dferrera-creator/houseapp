@@ -425,7 +425,28 @@
     },
     "culturalTag": "Fecha cultural",
     "culturalShow": "Mostrar fechas culturales",
-    "culturalHide": "Ocultar fechas culturales"
+    "culturalHide": "Ocultar fechas culturales",
+    "views": {
+      "label": "Vista del calendario",
+      "mes": "Mes",
+      "semana": "Semana",
+      "dia": "Día"
+    },
+    "navPrev": {
+      "mes": "Mes anterior",
+      "semana": "Semana anterior",
+      "dia": "Día anterior"
+    },
+    "navNext": {
+      "mes": "Mes siguiente",
+      "semana": "Semana siguiente",
+      "dia": "Día siguiente"
+    },
+    "todayBtn": "Hoy",
+    "eventCount": "{count, plural, =0 {sin eventos} one {# evento} other {# eventos}}",
+    "more": "+{count} más",
+    "gridNote": "Toca un día o un evento para ver los detalles, editarlo o quitarlo.",
+    "dayEmpty": "No hay nada este día. Agrega un evento con el botón de arriba."
   },
   "cultural": {
     "anio_nuevo": "Año Nuevo",

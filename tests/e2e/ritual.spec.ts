@@ -114,9 +114,13 @@ test('un evento semanal se repite en las semanas siguientes y se quita con confi
   await dialog.getByLabel(t.calendar.fieldRepeat).check();
   await dialog.getByRole('button', { name: t.calendar.save }).click();
   await expect(dialog).toBeHidden();
+  // Vista de día de hoy: aparece con hora y opciones.
+  await page.getByRole('navigation', { name: t.calendar.views.label }).getByRole('link', { name: t.calendar.views.dia }).click();
   await expect(page.getByText('Natación', { exact: true })).toBeVisible();
 
-  await page.getByRole('link', { name: t.calendar.next }).click();
+  // Una semana después, el evento semanal se repite.
+  await page.getByRole('link', { name: t.calendar.navNext.dia }).click();
+  for (let i = 0; i < 6; i++) await page.getByRole('link', { name: t.calendar.navNext.dia }).click();
   await expect(page.getByText('Natación', { exact: true })).toBeVisible();
   await expect(page.getByText(new RegExp(t.calendar.repeats))).toBeVisible();
 
@@ -154,4 +158,34 @@ test('las pantallas del ritual no se desbordan y el plan es alcanzable con tecla
   const send = page.getByRole('button', { name: t.plan.send });
   await send.focus();
   await expect(send).toBeFocused();
+});
+
+test('el calendario muestra el mes con chips, la semana con horas y el día con detalle', async ({ page }, info) => {
+  await newHousehold(page, 'Mara');
+  await goTo(page, t.nav.calendar);
+  await page.getByRole('button', { name: t.calendar.add }).click();
+  const d = page.getByRole('dialog', { name: t.calendar.addTitle });
+  await d.getByLabel(t.calendar.fieldTitle).fill('Junta escolar');
+  await d.getByRole('button', { name: t.calendar.save }).click();
+  await expect(d).toBeHidden();
+
+  const views = page.getByRole('navigation', { name: t.calendar.views.label });
+  // Mes: cuadrícula de 7 columnas; el día de hoy lleva el evento. Los chips con título solo caben desde tableta.
+  await expect(views.getByRole('link', { name: t.calendar.views.mes })).toHaveAttribute('aria-current', 'page');
+  const today = page.locator('[aria-current="date"]');
+  await expect(today).toHaveCount(1);
+  await expect(today).toHaveAccessibleName(/1 evento/);
+  if (info.project.name === 'escritorio') await expect(today.getByText('Junta escolar')).toBeVisible();
+  await today.click();
+  await expect(page.getByText('Junta escolar', { exact: true })).toBeVisible();
+
+  // Semana: bloque con hora en escritorio; lista en teléfono.
+  await views.getByRole('link', { name: t.calendar.views.semana }).click();
+  await expect(page.getByText('Junta escolar').first()).toBeVisible();
+  // Navegar entre meses no rompe.
+  await views.getByRole('link', { name: t.calendar.views.mes }).click();
+  await page.getByRole('link', { name: t.calendar.navNext.mes }).click();
+  await page.getByRole('link', { name: t.calendar.navPrev.mes }).click();
+  await expect(page.locator('[aria-current="date"]')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

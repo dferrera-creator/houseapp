@@ -13,6 +13,8 @@ export async function CalendarioSemana({
   canEdit,
   today,
   cultural = [],
+  onlyDay,
+  showAdd = true,
 }: {
   start: YMD;
   events: Occurrence[];
@@ -21,6 +23,10 @@ export async function CalendarioSemana({
   canEdit: boolean;
   today: YMD;
   cultural?: CulturalDate[];
+  /** Si se da, solo se muestra ese día (vista de día). */
+  onlyDay?: string;
+  /** El botón de agregar vive en el encabezado de /calendario. */
+  showAdd?: boolean;
 }) {
   const t = await getTranslations('calendar');
   const tcul = await getTranslations('cultural');
@@ -30,13 +36,14 @@ export async function CalendarioSemana({
   const hm = (iso: string) => fmt.dateTime(new Date(iso), { hour: 'numeric', minute: '2-digit', timeZone: tz });
   const hhmm = (iso: string) =>
     new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
-  const days = weekDays(start);
+  const days = weekDays(start).filter((d) => !onlyDay || ymdKey(d) === onlyDay);
   const noEvents = events.length === 0 && cultural.length === 0;
+  const single = Boolean(onlyDay);
 
   return (
     <div>
-      {noEvents && <p className="mt-3 rounded-base bg-agua px-4 py-3">{t('noEvents')}</p>}
-      <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3 md:items-start">
+      {noEvents && <p className="mt-3 rounded-2xl bg-agua px-4 py-3">{t(single ? 'dayEmpty' : 'noEvents')}</p>}
+      <div className={`mt-4 grid gap-5 md:items-start ${single ? '' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
         {days.map((day) => {
           const key = ymdKey(day);
           const list = events.filter((e) => e.date === key);
@@ -108,7 +115,7 @@ export async function CalendarioSemana({
           );
         })}
       </div>
-      {canEdit && (
+      {canEdit && showAdd && (
         <div className="mt-6">
           <EventoDialog
             trigger={t('add')}
