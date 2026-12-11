@@ -42,5 +42,39 @@ export async function createHousehold(page: Page, householdName: string, yourNam
   await page.getByLabel(t.createHousehold.householdName).fill(householdName);
   await page.getByLabel(t.createHousehold.yourName).fill(yourName);
   await page.getByRole('button', { name: t.createHousehold.submit }).click();
+  // Un hogar nuevo pasa primero por las cuatro preguntas de bienvenida.
+  await expect(page).toHaveURL(/\/bienvenida/);
+}
+
+/** Contesta las cuatro preguntas con respuestas simples y llega a la semana armada. */
+export async function answerOnboarding(page: Page, opts: { kids?: { name: string; age: number }[]; shop?: 'tianguis' | 'super' | 'ambos' } = {}) {
+  const kids = opts.kids ?? [];
+  await expect(page.getByRole('heading', { level: 1, name: t.onboarding.size.title })).toBeVisible();
+  for (let i = 0; i < kids.length + 1; i++) await page.getByRole('button', { name: t.onboarding.size.more }).click();
+  await page.getByRole('button', { name: t.onboarding.next }).click();
+
+  await expect(page.getByRole('heading', { level: 1, name: t.onboarding.kids.title })).toBeVisible();
+  for (const [i, k] of kids.entries()) {
+    await page.getByRole('button', { name: t.onboarding.kids.add }).click();
+    const row = page.getByRole('group', { name: t.onboarding.kids.rowLabel.replace('{n}', String(i + 1)) });
+    await row.getByLabel(t.onboarding.kids.name).fill(k.name);
+    await row.getByLabel(t.onboarding.kids.age).selectOption(String(k.age));
+  }
+  await page.getByRole('button', { name: t.onboarding.next }).click();
+
+  await expect(page.getByRole('heading', { level: 1, name: t.onboarding.shop.title })).toBeVisible();
+  await page.getByRole('radio', { name: new RegExp(t.onboarding.shop[opts.shop ?? 'ambos']) }).check();
+  await page.getByRole('button', { name: t.onboarding.next }).click();
+
+  await expect(page.getByRole('heading', { level: 1, name: t.onboarding.day.title })).toBeVisible();
+  await page.getByRole('button', { name: t.onboarding.finish }).click();
+  await expect(page.getByRole('heading', { level: 1, name: t.week.title })).toBeVisible();
+}
+
+/** Crea el hogar, contesta el onboarding y va a la pantalla de integrantes. */
+export async function createHouseholdReady(page: Page, householdName: string, yourName: string) {
+  await createHousehold(page, householdName, yourName);
+  await answerOnboarding(page);
+  await page.getByRole('link', { name: t.nav.members }).click();
   await expect(page.getByRole('heading', { level: 1, name: householdName })).toBeVisible();
 }

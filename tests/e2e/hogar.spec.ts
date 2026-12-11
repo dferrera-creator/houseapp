@@ -1,17 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { createHousehold, login, t, uniqueEmail } from './helpers';
+import { createHouseholdReady, login, t, uniqueEmail } from './helpers';
 
 test('un administrador crea su hogar, invita a un integrante y este se une', async ({ page, browser }) => {
   const adminEmail = uniqueEmail('ana');
   const casa = `Casa ${Date.now()}`;
 
   // 1. La administradora entra y crea el hogar.
-  await login(page, adminEmail, '/hogar');
-  await createHousehold(page, casa, 'Ana');
+  await login(page, adminEmail, '/crear-hogar');
+  await createHouseholdReady(page, casa, 'Ana');
   await expect(page.getByText(t.household.empty)).toBeVisible();
 
   // 2. Agrega a Luis (sin cuenta) y crea su enlace de invitación.
-  await page.getByLabel(t.household.memberName).fill('Luis');
+  await page.getByRole('textbox', { name: t.household.memberName }).fill('Luis');
   await page.getByRole('button', { name: t.household.addMember }).click();
   await expect(page.getByText(t.household.memberAdded.replace('{name}', 'Luis'))).toBeVisible();
   await page.getByRole('button', { name: new RegExp(`${t.household.invite}: Luis`) }).click();
@@ -40,8 +40,8 @@ test('un administrador crea su hogar, invita a un integrante y este se une', asy
   await expect(otraPage.getByRole('heading', { name: t.invitation.invalidTitle })).toBeVisible();
 
   // 5. Otro hogar no ve datos de este.
-  await login(otraPage, uniqueEmail('otra'), '/hogar');
-  await createHousehold(otraPage, 'Casa Aparte', 'Otra');
+  await login(otraPage, uniqueEmail('otra'), '/crear-hogar');
+  await createHouseholdReady(otraPage, 'Casa Aparte', 'Otra');
   await expect(otraPage.getByText('Luis')).toHaveCount(0);
   await expect(otraPage.getByText(casa)).toHaveCount(0);
 
