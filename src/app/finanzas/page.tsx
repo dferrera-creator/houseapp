@@ -74,7 +74,7 @@ export default async function FinanzasPage() {
         <>
           <h2 className="mt-8 text-titulo-3">{t('listLabel')}</h2>
           {dues.length === 0 && <p className="mt-2 text-niebla">{t('nothingSoon')}</p>}
-          <ul className="mt-3 flex flex-col gap-3">
+          <ul className="mt-3 grid gap-3 md:grid-cols-2 md:items-start">
             {dues.map((d) => (
               <li key={`${d.bill.id}-${d.date}`} className="rounded-base border border-niebla/40 bg-white p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">

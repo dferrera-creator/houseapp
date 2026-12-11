@@ -28,10 +28,10 @@ export async function AppShell({
   ].filter((l) => !(l.id === 'finanzas' && role === 'staff'));
   return (
     <>
-      <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
+      <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 sm:px-6 lg:max-w-5xl lg:px-8">
         <span className="font-titulo text-destacado font-bold text-pino">{t('appName')}</span>
         {current && (
-          <nav aria-label={tn('label')} className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto">
+          <nav aria-label={tn('label')} className="order-last flex w-full flex-wrap gap-1 lg:order-none lg:w-auto">
             {links.map((l) => (
               <Link
                 key={l.id}
@@ -54,7 +54,7 @@ export async function AppShell({
           </form>
         )}
       </header>
-      <main id="contenido" className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4">
+      <main id="contenido" className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6 lg:max-w-5xl lg:px-8">
         {children}
       </main>
     </>

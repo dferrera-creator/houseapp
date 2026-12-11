@@ -68,7 +68,7 @@ export default async function TareasPage() {
       {occ.length === 0 ? (
         <p className="mt-6 text-niebla">{t('empty')}</p>
       ) : (
-        <div className="mt-6 flex flex-col gap-5">
+        <div className="mt-6 grid gap-5 md:grid-cols-2 md:items-start">
           {days.map((d) => {
             const list = occ.filter((o) => o.date === d);
             if (list.length === 0) return null;
