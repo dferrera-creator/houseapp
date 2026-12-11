@@ -126,7 +126,7 @@ describe('get_shared_plan (lectura pública)', () => {
     await as(actors[who], async (s) => {
       const r = await s.run(`select public.get_shared_plan($1) as r`, [TOKEN_A]);
       expect(r.error).toBeNull();
-      const out = r.rows[0].r as { household: string; plan: unknown; show_kids: boolean };
+      const out = r.rows[0]!.r as { household: string; plan: unknown; show_kids: boolean };
       expect(out.household).toBe('Casa A');
       expect(out.plan).toEqual(scrubbed);
       expect(JSON.stringify(out)).not.toContain('Mateo');
@@ -138,7 +138,7 @@ describe('get_shared_plan (lectura pública)', () => {
     await publicPlan(H.a, full, scrubbed);
     await as(actors.anon, async (s) => {
       const r = await s.run(`select public.get_shared_plan($1) as r`, [TOKEN_A]);
-      expect((r.rows[0].r as { plan: unknown }).plan).toEqual(full);
+      expect((r.rows[0]!.r as { plan: unknown }).plan).toEqual(full);
     });
   });
 
@@ -147,8 +147,8 @@ describe('get_shared_plan (lectura pública)', () => {
     await publicPlan(H.a, full, null);
     await as(actors.anon, async (s) => {
       const r = await s.run(`select public.get_shared_plan($1) as r`, [TOKEN_A]);
-      expect((r.rows[0].r as { plan: unknown }).plan).toBeNull();
-      expect(JSON.stringify(r.rows[0].r)).not.toContain('Mateo');
+      expect((r.rows[0]!.r as { plan: unknown }).plan).toBeNull();
+      expect(JSON.stringify(r.rows[0]!.r)).not.toContain('Mateo');
     });
   });
 
@@ -169,7 +169,7 @@ describe('get_shared_plan (lectura pública)', () => {
     await publicPlan(H.a, full, scrubbed);
     await as(actors.anon, async (s) => {
       const r = await s.run(`select public.get_shared_plan($1) as r`, [TOKEN_A]);
-      expect(JSON.stringify(r.rows[0].r)).not.toContain('secreto de B');
+      expect(JSON.stringify(r.rows[0]!.r)).not.toContain('secreto de B');
     });
   });
 
@@ -179,7 +179,7 @@ describe('get_shared_plan (lectura pública)', () => {
       await s.run(`select public.get_shared_plan($1)`, [TOKEN_A]);
       const ev = await inspect(s, `select household_id, props::text as props from public.product_events where name = 'share_link_opened'`);
       expect(ev).toHaveLength(1);
-      expect(ev[0].props).not.toContain(TOKEN_A);
+      expect(ev[0]!.props).not.toContain(TOKEN_A);
     });
   });
 });
@@ -221,7 +221,7 @@ describe('funciones del servicio', () => {
     await as(actors.service, async (s) => {
       const r = await s.run(`select public.service_record_plan_send($1,'2027-02-01',$2::jsonb,null,true) as r`, [H.a, snap]);
       expect(r.error).toBeNull();
-      expect((r.rows[0].r as unknown[]).length).toBeGreaterThan(0);
+      expect((r.rows[0]!.r as unknown[]).length).toBeGreaterThan(0);
       expect(await inspect(s, `select auto, sent_by from public.plan_sends where week_start = '2027-02-01'`)).toEqual([
         { auto: true, sent_by: null },
       ]);

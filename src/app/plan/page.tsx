@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { AppShell } from '@/components/AppShell';
+import { Racha } from '@/components/Racha';
 import { CalendarioSemana } from '@/components/CalendarioSemana';
 import { ListaSemana } from '@/components/ListaSemana';
 import { getMyHousehold } from '@/lib/household';
 import { addDays, todayInTz } from '@/lib/onboarding/time';
 import { culturalForWeek } from '@/lib/ritual/cultural';
-import { itemsOf, loadWeekEvents, planList } from '@/lib/ritual/data';
+import { itemsOf, loadWeekEvents, planList, sentWeeks } from '@/lib/ritual/data';
+import { computeStreak } from '@/lib/ritual/streak';
 import { planTargetWeek, ymdKey } from '@/lib/ritual/week';
 import { createClient } from '@/lib/supabase/server';
 import { destinatarios, } from './actions';
@@ -83,6 +85,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             <li>{t('summaryList', { n: items.length })}</li>
             <li>{t('summaryEvents', { n: events.length })}</li>
           </ul>
+          <Racha streak={computeStreak(await sentWeeks(supabase, household.id), today)} />
           {isAdmin ? (
             <EnviarPlan weekStart={ymdKey(target)} {...(await destinatarios())} />
           ) : (

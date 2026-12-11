@@ -66,3 +66,14 @@ export async function loadWeekEvents(supabase: SupabaseClient, householdId: stri
   for (const e of [...(inRange.data ?? []), ...(weekly.data ?? [])] as EventRow[]) byId.set(e.id, e);
   return eventsForWeek([...byId.values()], start, tz);
 }
+
+/** Semanas (lunes) con al menos un plan enviado; el hogar completo puede verlas. */
+export async function sentWeeks(supabase: SupabaseClient, householdId: string): Promise<string[]> {
+  const { data } = await supabase
+    .from('plan_sends')
+    .select('week_start')
+    .eq('household_id', householdId)
+    .order('week_start', { ascending: false })
+    .limit(60);
+  return [...new Set((data ?? []).map((r) => r.week_start as string))];
+}

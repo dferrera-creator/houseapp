@@ -476,7 +476,15 @@
       "mail": "El plan se guardó, pero no pudimos enviar el correo a {names}. Inténtalo de nuevo en un momento.",
       "generic": "No pudimos enviar el plan. Revisa tu conexión e inténtalo de nuevo."
     },
-    "weekRange": "{from} al {to}"
+    "weekRange": "{from} al {to}",
+    "streak": {
+      "title": "Tu ritmo",
+      "last4": "{n, plural, =0 {Todavía no mandas un plan. Esta semana es buen momento para empezar.} one {Mandaste el plan en # de las últimas 4 semanas.} other {Mandaste el plan en # de las últimas 4 semanas.}}",
+      "run": "{n, plural, =0 {} one {Llevas # semana seguida.} other {Llevas # semanas seguidas.}}",
+      "good": "Buen ritmo: tu familia ya cuenta con el plan.",
+      "weekSent": "Semana del {week}: plan enviado",
+      "weekPending": "Semana del {week}: sin plan"
+    }
   },
   "email": {
     "subject": "Plan de {household}: semana del {week}",
