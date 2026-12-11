@@ -50,6 +50,28 @@ Editar su propia edad o nombre: cada quien en su registro; el administrador en t
 
 `plan_sends` no admite escritura directa: solo `record_plan_send`. Las dos funciones de plan leen `auth.users` por dentro y nunca devuelven correos de otro hogar (probado).
 
+### Fase 4: finanzas ligera
+
+| Dato | Administrador | Integrante | Personal de apoyo |
+|---|---|---|---|
+| Pagos recurrentes (`recurring_bills`) | ver, crear, editar, borrar | ver, crear, editar, borrar | no |
+| Pagos marcados (`bill_payments`) | ver, marcar, deshacer | ver, marcar, deshacer | no |
+
+El personal de apoyo no ve dinero: ni la pantalla (`/finanzas` solo le dice que no está disponible) ni las tablas. `paid_by` lo pone la base con la sesión (`default auth.uid()`); nadie puede escribirlo. Un pago solo puede apuntar a un recibo del mismo hogar (llave compuesta). Los avisos automáticos leen estas tablas con el rol de servicio.
+
+**Decisión abierta:** el plan por correo y el enlace público incluyen el *nombre y la fecha* de los pagos de la semana (nunca montos). Quienes reciben el plan, incluido el personal de apoyo con correo, verían esos nombres. Ver `docs/finanzas.md`.
+
+### Fase 5: tareas y retos
+
+| Dato | Administrador | Integrante | Personal de apoyo |
+|---|---|---|---|
+| Tareas (`chores`) | ver, crear, editar, borrar | ver, crear, editar, borrar | solo ver |
+| Tareas hechas (`chore_completions`) | ver, marcar, deshacer | ver, marcar, deshacer | ver, marcar, deshacer |
+| Reto (`challenges`) | ver, crear, cerrar, borrar | ver, crear, cerrar | no |
+| Puntos del reto (`challenge_checkins`) | ver, sumar, quitar | ver, sumar, quitar | no |
+
+Un reto abierto por hogar (índice único parcial). Un punto por persona y día (`unique`). El responsable de una tarea y el integrante de un punto deben ser del mismo hogar (llaves compuestas).
+
 Hogar ajeno: ninguna lectura ni escritura, para ningún rol. Sin sesión (`anon`): sin acceso a las tablas; solo `get_invitation_preview`.
 
 ## Cómo está construido

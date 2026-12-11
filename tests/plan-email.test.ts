@@ -64,3 +64,28 @@ describe('enlace y tipos de aviso', () => {
     expect(m.subject).toBe('Plan de Casa <Pérez>: semana del x');
   });
 });
+
+describe('correo con pagos de la semana', () => {
+  const t = (k: string, v?: Record<string, string | number>) => (v ? `${k} ${JSON.stringify(v)}` : k);
+  const snap = { household: 'Casa', weekStart: '2027-03-08', items: [], events: [], cultural: [], bills: [{ date: '2027-03-10', name: 'Luz' }] };
+  it('lista los pagos en texto y HTML', () => {
+    const m = buildPlanEmail(snap, 'Ana', t, (d) => d, 'semana');
+    expect(m.text).toContain('EMAIL.BILLSTITLE');
+    expect(m.text).toContain('- 2027-03-10: Luz');
+    expect(m.html).toContain('2027-03-10: Luz');
+  });
+  it('sin pagos no agrega la sección', () => {
+    const m = buildPlanEmail({ ...snap, bills: undefined }, 'Ana', t, (d) => d, 'semana');
+    expect(m.text).not.toContain('BILLSTITLE');
+  });
+});
+
+describe('correo con tareas de la semana', () => {
+  const t = (k: string, v?: Record<string, string | number>) => (v ? `${k} ${JSON.stringify(v)}` : k);
+  const snap = { household: 'Casa', weekStart: '2027-03-08', items: [], events: [], cultural: [], chores: [{ date: '2027-03-09', title: 'Basura', who: 'Ana' }] };
+  it('lista las tareas con responsable', () => {
+    const m = buildPlanEmail(snap, 'Ana', t, (d) => d, 'semana');
+    expect(m.text).toContain('- 2027-03-09: Basura (Ana)');
+    expect(m.html).toContain('2027-03-09: Basura (Ana)');
+  });
+});

@@ -3,6 +3,8 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { addDays, parseYmd, todayInTz, ymdToString } from '@/lib/onboarding/time';
 import { itemsOf, loadWeekEvents } from '@/lib/ritual/data';
 import { buildPlanEmail } from '@/lib/ritual/plan-email';
+import { loadWeekChores } from '@/lib/tareas/data';
+import { loadWeekBills } from '@/lib/finanzas/data';
 import { buildSnapshots } from '@/lib/ritual/snapshot';
 import { linkUrl } from '@/lib/share/link';
 import { decryptToken } from '@/lib/share/token';
@@ -70,6 +72,8 @@ export async function runAvisos(now: Date, deps: Deps = {}): Promise<RunResult> 
     const { data: ms } = await db.from('household_members').select('id, display_name, birth_year').eq('household_id', h.id);
     const items = itemsFrom ? await itemsOf(db, itemsFrom) : [];
     const events = await loadWeekEvents(db, h.id, parseYmd(week), h.timezone);
+    const bills = await loadWeekBills(db, h.id, week);
+    const chores = await loadWeekChores(db, h.id, week);
     return {
       items,
       events,
@@ -79,6 +83,8 @@ export async function runAvisos(now: Date, deps: Deps = {}): Promise<RunResult> 
         tz: h.timezone,
         items,
         events,
+        bills,
+        chores,
         members: (ms ?? []) as { id: string; display_name: string; birth_year: number | null }[],
         year: todayInTz(now, h.timezone).y,
         t: (k) => tr(k),

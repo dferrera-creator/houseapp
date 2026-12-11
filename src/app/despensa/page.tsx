@@ -25,7 +25,7 @@ export default async function DespensaPage() {
   const cats = [...new Set(items.map((i) => i.category))];
 
   return (
-    <AppShell signedIn current="lista">
+    <AppShell signedIn current="lista" role={household.myRole}>
       <h1 className="text-titulo-2">{t('title')}</h1>
       <p className="mt-2 text-niebla">{canEdit ? t('lead') : t('readOnly')}</p>
 

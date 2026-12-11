@@ -19,7 +19,7 @@ export default async function ListaPage() {
   const list = household.onboarded === false ? null : await currentList(supabase, household.id, household.timezone, canEdit);
 
   return (
-    <AppShell signedIn current="lista">
+    <AppShell signedIn current="lista" role={household.myRole}>
       <h1 className="text-titulo-2">{t('title')}</h1>
       {!list ? (
         <p className="mt-4">{t('noAccess')}</p>

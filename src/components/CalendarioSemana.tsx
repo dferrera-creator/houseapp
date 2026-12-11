@@ -36,7 +36,7 @@ export async function CalendarioSemana({
   return (
     <div>
       {noEvents && <p className="mt-3 rounded-base bg-agua px-4 py-3">{t('noEvents')}</p>}
-      <div className="mt-4 flex flex-col gap-5">
+      <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3 md:items-start">
         {days.map((day) => {
           const key = ymdKey(day);
           const list = events.filter((e) => e.date === key);

@@ -37,7 +37,7 @@ export default async function SemanaPage() {
 
   if (household.onboarded === false) {
     return (
-      <AppShell signedIn current="plan">
+      <AppShell signedIn current="plan" role={household.myRole}>
         <h1 className="text-titulo-2">{t('title')}</h1>
         <p className="mt-4">{t('waiting')}</p>
       </AppShell>
@@ -77,7 +77,7 @@ export default async function SemanaPage() {
   const hm = (iso: string) => fmt.dateTime(new Date(iso), { hour: 'numeric', minute: '2-digit', timeZone: tz });
 
   return (
-    <AppShell signedIn current="plan">
+    <AppShell signedIn current="plan" role={household.myRole}>
       <h1 className="text-titulo-2">{t('title')}</h1>
       <p className="mt-2 text-niebla">{t('lead')}</p>
 
