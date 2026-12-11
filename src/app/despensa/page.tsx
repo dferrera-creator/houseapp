@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { AppShell } from '@/components/AppShell';
 import { getMyHousehold } from '@/lib/household';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 import { AgregarBasicos, AgregarProducto, ProductoFila } from './Controles';
 
 export default async function DespensaPage() {

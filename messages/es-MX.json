@@ -39,7 +39,13 @@
       "invalidCode": "El código no es correcto o ya venció. Revisa el último correo que te enviamos o pide uno nuevo.",
       "codeFormat": "El código tiene 6 números. Escríbelo sin espacios.",
       "rateLimit": "Pediste demasiados códigos seguidos. Espera unos minutos e inténtalo de nuevo.",
-      "link": "El enlace ya no sirve. Pide un código nuevo para entrar."
+      "mailFailed": "No pudimos enviar el código a ese correo. Inténtalo de nuevo en un momento."
+    },
+    "mail": {
+      "subject": "Tu código para entrar a Casa en orden",
+      "intro": "Escribe este código en la pantalla de entrada:",
+      "expires": "Vence en {minutes} minutos.",
+      "ignore": "Si no pediste entrar, ignora este correo."
     }
   },
   "createHousehold": {

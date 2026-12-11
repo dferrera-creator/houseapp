@@ -4,7 +4,7 @@ import { EditarDialog } from '@/app/hogar/EditarDialog';
 import { InvitarDialog } from '@/app/hogar/InvitarDialog';
 import { QuitarDialog } from '@/app/hogar/QuitarDialog';
 import type { getMyHousehold, Role } from '@/lib/household';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 type Household = NonNullable<Awaited<ReturnType<typeof getMyHousehold>>['household']>;
 

@@ -26,8 +26,6 @@ jobs:
       - run: pnpm test
       - run: pnpm build
         env:
-          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
           NEXT_PUBLIC_APP_URL: http://localhost:3000
 
   rls:
@@ -57,8 +55,24 @@ jobs:
           RLS_ADMIN_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
 
   e2e:
-    name: Flujos de punta a punta (Supabase local + Playwright)
+    name: Flujos de punta a punta (Postgres + Mailpit + Playwright)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ['1025:1025', '8025:8025']
+    env:
+      MAILPIT_URL: http://127.0.0.1:8025
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -67,23 +81,23 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Levantar Supabase local
-        run: pnpm exec supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,storage-api,realtime
       - name: Variables de entorno
         run: |
-          pnpm exec supabase status -o env > /tmp/sb.env
           {
-            echo "NEXT_PUBLIC_SUPABASE_URL=$(grep '^API_URL=' /tmp/sb.env | cut -d= -f2- | tr -d '"')"
-            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$(grep -E '^(ANON_KEY|PUBLISHABLE_KEY)=' /tmp/sb.env | head -1 | cut -d= -f2- | tr -d '"')"
             echo "NEXT_PUBLIC_APP_URL=http://localhost:3000"
-            echo "SMTP_URL=smtp://127.0.0.1:54325"
+            echo "DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres"
+            echo "SESSION_SECRET=ci-session-secret-0123456789-abcdefghijklmnop"
+            echo "SMTP_URL=smtp://127.0.0.1:1025"
             echo "MAIL_FROM=Casa en orden <plan@example.com>"
             echo "APP_SECRET=ci-secret-0123456789-abcdef"
-            echo "SUPABASE_SERVICE_ROLE_KEY=$( (grep '^SERVICE_ROLE_KEY=' /tmp/sb.env || grep '^SECRET_KEY=' /tmp/sb.env) | head -1 | cut -d= -f2- | tr -d '"')"
             echo "CRON_SECRET=e2e-cron-secret-0123456789"
             echo "CRON_ALLOW_NOW=true"
+            echo "AUTH_IP_LIMIT=1000"
           } > .env.local
-          cat .env.local | sed 's/=.*KEY.*/=***/' >/dev/null
+      - name: Migrar la base
+        run: node scripts/migrate.mjs
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
       - run: pnpm test:e2e

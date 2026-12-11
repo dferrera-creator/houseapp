@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export type Role = 'admin' | 'member' | 'staff';
 export type Member = {
@@ -63,7 +63,7 @@ export async function getMyHousehold() {
       .is('accepted_at', null)
       .is('revoked_at', null)
       .gt('expires_at', new Date().toISOString());
-    pending = data ?? [];
+    pending = (data ?? []) as PendingInvitation[];
   }
 
   return {

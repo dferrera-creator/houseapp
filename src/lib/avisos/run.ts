@@ -1,4 +1,4 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { DbClient as SupabaseClient } from '@/lib/db/client';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { addDays, parseYmd, todayInTz, ymdToString } from '@/lib/onboarding/time';
 import { itemsOf, loadWeekEvents } from '@/lib/ritual/data';
@@ -7,7 +7,7 @@ import { buildSnapshots } from '@/lib/ritual/snapshot';
 import { linkUrl } from '@/lib/share/link';
 import { decryptToken } from '@/lib/share/token';
 import { sendMails, type Mail } from '@/lib/mail';
-import { serviceClient } from '@/lib/supabase/service';
+import { serviceClient } from '@/lib/db/server';
 import { autoSendBlocker, autoSendDue, mondaySummaryDue } from './due';
 
 type Household = { id: string; name: string; timezone: string };

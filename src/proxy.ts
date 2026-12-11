@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { updateSession } from '@/lib/supabase/proxy';
+import { SESSION_COOKIE, verifySession } from '@/lib/auth/session';
 
 const PRIVATE_PREFIXES = ['/hogar', '/crear-hogar', '/semana', '/bienvenida', '/lista', '/despensa', '/calendario', '/plan'];
 
-export async function proxy(request: NextRequest) {
-  const { response, user } = await updateSession(request);
+export function proxy(request: NextRequest) {
+  const user = verifySession(request.cookies.get(SESSION_COOKIE)?.value);
   const { pathname } = request.nextUrl;
   if (!user && PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     const url = request.nextUrl.clone();
@@ -12,7 +12,7 @@ export async function proxy(request: NextRequest) {
     url.search = `?siguiente=${encodeURIComponent(pathname)}`;
     return NextResponse.redirect(url);
   }
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {

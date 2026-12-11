@@ -1,10 +1,9 @@
-import { createClient } from '@supabase/supabase-js';
 import type { Metadata } from 'next';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { PlanVista } from '@/components/PlanVista';
-import { env } from '@/lib/env';
+import { anonClient } from '@/lib/db/server';
 import { addDays, parseYmd, ymdToString } from '@/lib/onboarding/time';
 import type { PlanSnapshot } from '@/lib/ritual/plan-email';
 import { allow } from '@/lib/share/ratelimit';
@@ -34,10 +33,7 @@ export default async function PlanCompartido({ params }: { params: Promise<{ tok
   }
   if (!TOKEN_FORMAT.test(token)) notFound();
 
-  const e = env();
-  const supabase = createClient(e.NEXT_PUBLIC_SUPABASE_URL, e.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const supabase = anonClient();
   const { data } = await supabase.rpc('get_shared_plan', { p_token_hash: hashToken(token) });
   if (!data) notFound();
   const shared = data as Shared;

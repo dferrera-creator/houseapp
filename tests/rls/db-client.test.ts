@@ -2,7 +2,7 @@ import pg from 'pg';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createDbClient, type Identity } from '../../src/lib/db/client';
 import { closePool } from './helpers';
-import { H, I, L, seed, U } from './seed';
+import { H, L, seed, U } from './seed';
 
 // Un solo cliente en el pool: si un rol "se quedara pegado", la siguiente consulta lo notaría.
 const pool = new pg.Pool({ connectionString: process.env.RLS_TEST_DB_URL, max: 1 });
@@ -42,8 +42,8 @@ describe('cliente de datos (misma forma que supabase-js) sobre RLS', () => {
       .eq('user_id', U.aAdmin)
       .maybeSingle();
     expect(error).toBeNull();
-    expect(data.households).toMatchObject({ id: H.a, name: 'Casa A' });
-    expect(data.role).toBe('admin');
+    expect(data!.households).toMatchObject({ id: H.a, name: 'Casa A' });
+    expect(data!.role).toBe('admin');
   });
 
   it('insert devuelve filas solo si se pide select; update y delete respetan RLS', async () => {
@@ -53,13 +53,13 @@ describe('cliente de datos (misma forma que supabase-js) sobre RLS', () => {
     expect(plain.data).toBeNull();
     const ret = await member.from('shopping_items').insert({ household_id: H.a, list_id: L.a, name: 'Leche', store: 'super' }).select('id, name').maybeSingle();
     expect(ret.data).toMatchObject({ name: 'Leche' });
-    const upd = await member.from('shopping_items').update({ name: 'Leche entera' }).eq('id', ret.data.id).select('name').maybeSingle();
+    const upd = await member.from('shopping_items').update({ name: 'Leche entera' }).eq('id', ret.data!.id).select('name').maybeSingle();
     expect(upd.data).toEqual({ name: 'Leche entera' });
     // El personal de apoyo solo lee: borrar no afecta nada.
-    await as(user(U.aStaff)).from('shopping_items').delete().eq('id', ret.data.id);
-    expect((await member.from('shopping_items').select('id').eq('id', ret.data.id)).data).toHaveLength(1);
-    await member.from('shopping_items').delete().eq('id', ret.data.id);
-    expect((await member.from('shopping_items').select('id').eq('id', ret.data.id)).data).toEqual([]);
+    await as(user(U.aStaff)).from('shopping_items').delete().eq('id', ret.data!.id);
+    expect((await member.from('shopping_items').select('id').eq('id', ret.data!.id)).data).toHaveLength(1);
+    await member.from('shopping_items').delete().eq('id', ret.data!.id);
+    expect((await member.from('shopping_items').select('id').eq('id', ret.data!.id)).data).toEqual([]);
   });
 
   it('inserta varias filas y respeta los valores por omisión', async () => {
@@ -79,7 +79,7 @@ describe('cliente de datos (misma forma que supabase-js) sobre RLS', () => {
   it('filtros, orden y límite', async () => {
     const a = as(user(U.aAdmin));
     const members = await a.from('household_members').select('id, color_index').eq('household_id', H.a).order('color_index', { ascending: false }).limit(2);
-    expect(members.data!.map((m: { color_index: number }) => m.color_index)).toEqual([4, 3]);
+    expect(members.data!.map((m) => m.color_index)).toEqual([4, 3]);
     const gt = await a.from('household_members').select('id').eq('household_id', H.a).gt('color_index', 2).lte('color_index', 3);
     expect(gt.data).toHaveLength(1);
     const isNull = await a.from('household_members').select('id').eq('household_id', H.a).is('user_id', null);

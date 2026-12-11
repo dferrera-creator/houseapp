@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { env } from '@/lib/env';
 import { getMyHousehold, nextFreeColor } from '@/lib/household';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export type AgregarState = { name: string; role: string; error?: string; added?: string };
 

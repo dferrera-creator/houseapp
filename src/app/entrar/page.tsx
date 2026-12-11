@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { AppShell } from '@/components/AppShell';
 import { safeNext } from '@/lib/safe-redirect';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 import { EntrarForm } from './EntrarForm';
 
 export default async function EntrarPage({
@@ -24,7 +24,7 @@ export default async function EntrarPage({
       <div className="max-w-md">
         <h1 className="text-titulo-2">{t('title')}</h1>
         <p className="mb-8 mt-3 text-niebla">{t('lead')}</p>
-        <EntrarForm siguiente={siguiente} initialError={sp.error === 'enlace' ? t('errors.link') : undefined} />
+        <EntrarForm siguiente={siguiente}  />
       </div>
     </AppShell>
   );

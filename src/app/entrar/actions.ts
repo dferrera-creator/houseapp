@@ -1,16 +1,28 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
-import { env } from '@/lib/env';
+import { buildLoginMail } from '@/lib/auth/mail';
+import { CODE_TTL_MINUTES, issueCode, verifyCode } from '@/lib/auth/codes';
+import { endSession, startSession } from '@/lib/auth/server';
+import { sendMails } from '@/lib/mail';
 import { safeNext } from '@/lib/safe-redirect';
-import { createClient } from '@/lib/supabase/server';
+import { allow } from '@/lib/share/ratelimit';
 
 export type EntrarState = { step: 'email' | 'code'; email: string; error?: string; siguiente: string };
 
 const emailSchema = z.email();
 const codeSchema = z.string().regex(/^\d{6}$/);
+
+// Tope por dirección y 15 minutos. Se puede subir (AUTH_IP_LIMIT) para las pruebas de punta a punta.
+const ipLimit = () => Number(process.env.AUTH_IP_LIMIT ?? 20);
+
+async function clientIp() {
+  const h = await headers();
+  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'desconocida';
+}
 
 /** Una sola acción para el flujo de entrada: pedir código, confirmarlo o cambiar de correo. */
 export async function entrar(prev: EntrarState, formData: FormData): Promise<EntrarState> {
@@ -25,9 +37,13 @@ export async function entrar(prev: EntrarState, formData: FormData): Promise<Ent
     if (!codeSchema.safeParse(token).success) {
       return { ...prev, siguiente, step: 'code', error: t('codeFormat') };
     }
-    const supabase = await createClient();
-    const { error } = await supabase.auth.verifyOtp({ email: prev.email, token, type: 'email' });
-    if (error) return { ...prev, siguiente, step: 'code', error: t('invalidCode') };
+    // Frena a quien prueba códigos al azar desde una misma dirección.
+    if (!allow(`verify:${await clientIp()}`, ipLimit() + 10, 15 * 60_000)) {
+      return { ...prev, siguiente, step: 'code', error: t('rateLimit') };
+    }
+    const result = await verifyCode(prev.email, token);
+    if (!result.ok) return { ...prev, siguiente, step: 'code', error: t('invalidCode') };
+    await startSession({ id: result.user.id, email: result.user.email });
     redirect(siguiente);
   }
 
@@ -35,23 +51,20 @@ export async function entrar(prev: EntrarState, formData: FormData): Promise<Ent
   if (!emailSchema.safeParse(email).success) {
     return { step: 'email', email, siguiente, error: t('invalidEmail') };
   }
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      shouldCreateUser: true,
-      emailRedirectTo: `${env().NEXT_PUBLIC_APP_URL}/auth/confirm?siguiente=${encodeURIComponent(siguiente)}`,
-    },
-  });
-  if (error) {
-    const limited = error.status === 429 || error.code === 'over_email_send_rate_limit';
-    return { step: 'email', email, siguiente, error: limited ? t('rateLimit') : t('invalidEmail') };
+  if (!allow(`request:${await clientIp()}`, ipLimit(), 15 * 60_000)) {
+    return { step: 'email', email, siguiente, error: t('rateLimit') };
   }
+  const issued = await issueCode(email);
+  if (!issued.ok) return { step: 'email', email, siguiente, error: t('rateLimit') };
+
+  const all = await getTranslations();
+  const mail = buildLoginMail(issued.code, CODE_TTL_MINUTES, (k, v) => all(k as never, v as never));
+  const sent = await sendMails([{ to: email, ...mail }]);
+  if (sent.failed.length > 0) return { step: 'email', email, siguiente, error: t('mailFailed') };
   return { step: 'code', email, siguiente };
 }
 
 export async function signOut() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  await endSession();
   redirect('/');
 }

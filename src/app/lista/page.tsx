@@ -5,7 +5,7 @@ import { AppShell } from '@/components/AppShell';
 import { ListaSemana } from '@/components/ListaSemana';
 import { getMyHousehold } from '@/lib/household';
 import { currentList, itemsOf } from '@/lib/ritual/data';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export default async function ListaPage() {
   const { household } = await getMyHousehold();

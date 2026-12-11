@@ -1,23 +1,19 @@
 # Desarrollo local
 
+Necesitas Node 22, pnpm y un Postgres 16+ (sin Docker obligatorio).
+
 ```bash
 pnpm install
-cp .env.example .env.local   # completa con los valores de `supabase status`
-pnpm exec supabase start     # requiere Docker
+cp .env.example .env.local   # completa DATABASE_URL, SESSION_SECRET, APP_SECRET y CRON_SECRET
+node scripts/migrate.mjs     # aplica las migraciones a la base de DATABASE_URL
 pnpm dev
 ```
 
-- Correos de desarrollo (códigos de entrada): Mailpit en http://127.0.0.1:54324.
-- `pnpm test` (lógica y componentes), `pnpm test:rls` (permisos; necesita un Postgres, ver `docs/permisos.md`), `pnpm build && pnpm test:e2e` (flujos; necesita Supabase local y `MAILPIT_URL` si no usas el puerto por defecto).
+- Correos de desarrollo (códigos de entrada y plan): Mailpit con SMTP en el puerto 1025 y web en http://127.0.0.1:8025.
+- `pnpm test` (lógica y componentes), `pnpm test:rls` (permisos y capa de datos; necesita un Postgres, ver `docs/permisos.md`), `pnpm build && pnpm test:e2e` (flujos; necesita la app con una base migrada, un SMTP de prueba y `MAILPIT_URL` si no usas el puerto por defecto 8025).
+- Para las pruebas de punta a punta pon `AUTH_IP_LIMIT=1000` en `.env.local`: todas las pruebas entran desde la misma dirección.
 - En contenedores con un Chromium preinstalado, `PW_CHROMIUM_PATH=/ruta/a/chrome pnpm test:e2e`.
 
-## Correo (fase 2)
+## Correo
 
-El plan semanal sale por SMTP. En local, `supabase start` expone Mailpit con SMTP en el puerto 54325 (`supabase/config.jsonc`); pon en `.env.local`:
-
-```
-SMTP_URL=smtp://127.0.0.1:54325
-MAIL_FROM=Casa en orden <plan@example.com>
-```
-
-Los correos se ven en http://127.0.0.1:54324. Sin `SMTP_URL`, "Enviar plan" guarda el plan pero avisa que el correo no salió.
+Los códigos de entrada y el plan semanal salen por SMTP (`SMTP_URL`, `MAIL_FROM`). Sin `SMTP_URL` no se puede entrar. Los correos de desarrollo se ven en Mailpit.

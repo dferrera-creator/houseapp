@@ -95,7 +95,10 @@ function selectList(table: string, cols: string): string {
 type Filter = { sql: (n: number) => string; values: unknown[] };
 type Mode = 'select' | 'insert' | 'update' | 'delete';
 
-class Query<T = unknown> implements PromiseLike<DbResult<T>> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Row = Record<string, any>;
+
+class Query<T = Row[]> implements PromiseLike<DbResult<T>> {
   private mode: Mode = 'select';
   private cols = '*';
   private returning = false;
@@ -181,13 +184,13 @@ class Query<T = unknown> implements PromiseLike<DbResult<T>> {
     this.max = Math.max(0, Math.floor(n));
     return this;
   }
-  maybeSingle(): Query<T> {
+  maybeSingle(): Query<Row | null> {
     this.shape = 'maybe';
-    return this;
+    return this as unknown as Query<Row | null>;
   }
-  single(): Query<T> {
+  single(): Query<Row> {
     this.shape = 'one';
-    return this;
+    return this as unknown as Query<Row>;
   }
 
   private where(values: unknown[]): string {
@@ -267,8 +270,7 @@ class Query<T = unknown> implements PromiseLike<DbResult<T>> {
 }
 
 export type DbClient = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  from(table: string): Query<any>;
+  from(table: string): Query<Row[]>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   rpc(fn: string, args?: Record<string, unknown>): PromiseLike<DbResult<any>>;
   auth: {

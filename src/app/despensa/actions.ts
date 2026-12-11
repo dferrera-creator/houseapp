@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { getMyHousehold } from '@/lib/household';
 import { currentList } from '@/lib/ritual/data';
 import { PANTRY_BASICS } from '@/lib/ritual/pantry';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export type DespensaState = { error?: string; ok?: boolean; message?: string };
 

@@ -4,7 +4,7 @@ import { AppShell } from '@/components/AppShell';
 import { MembersPanel } from '@/components/MembersPanel';
 import { SubmitButton } from '@/components/ui';
 import { getMyHousehold } from '@/lib/household';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 import { AgregarArticulo } from './AgregarArticulo';
 import { MoverDialog } from './MoverDialog';
 import { quitarArticulo, quitarEvento } from './actions';

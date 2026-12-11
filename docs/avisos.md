@@ -13,7 +13,7 @@
 - Cada aviso se "reclama" en `notification_log` (único por hogar, tipo y semana). Si nadie lo recibió, el reclamo se libera y se reintenta.
 - Limitación conocida: si el plan automático se guarda pero ningún correo sale, el plan queda registrado y no se reintenta; el administrador puede enviarlo a mano.
 - Limitación conocida: la corrida recorre todos los hogares; con miles habrá que paginar.
-- Variables: `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `APP_SECRET`; `CRON_ALLOW_NOW=true` solo en pruebas.
+- Variables: `DATABASE_URL`, `CRON_SECRET`, `APP_SECRET`; `CRON_ALLOW_NOW=true` solo en pruebas.
 
 ## Racha
 `src/lib/ritual/streak.ts`: "plan enviado en X de las últimas 4 semanas" y semanas seguidas; meta = 3 de 4. Se muestra en positivo (sin saltos de semana ni castigos).

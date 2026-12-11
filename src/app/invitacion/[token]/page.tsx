@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { AppShell } from '@/components/AppShell';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 import { AceptarForm } from './AceptarForm';
 
 export default async function InvitacionPage({ params }: { params: Promise<{ token: string }> }) {

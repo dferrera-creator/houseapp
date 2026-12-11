@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { getMyHousehold } from '@/lib/household';
 import { createLink } from '@/lib/share/link';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 async function asAdmin() {
   const { household } = await getMyHousehold();

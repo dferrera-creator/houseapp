@@ -11,7 +11,7 @@ import { culturalForWeek } from '@/lib/ritual/cultural';
 import { itemsOf, loadWeekEvents, planList, sentWeeks } from '@/lib/ritual/data';
 import { computeStreak } from '@/lib/ritual/streak';
 import { planTargetWeek, ymdKey } from '@/lib/ritual/week';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 import { destinatarios, } from './actions';
 import { activeLink } from '@/lib/share/link';
 import { AjustesAvisos } from './AjustesAvisos';

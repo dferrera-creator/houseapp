@@ -11,7 +11,7 @@ import { buildPlanEmail } from '@/lib/ritual/plan-email';
 import { buildSnapshots } from '@/lib/ritual/snapshot';
 import { ymdKey } from '@/lib/ritual/week';
 import { ensureLink } from '@/lib/share/link';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export type EnviarState = {
   error?: string;

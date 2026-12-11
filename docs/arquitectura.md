@@ -6,19 +6,19 @@
 |---|---|---|
 | Web | Next.js 16 (App Router), TypeScript estricto, Tailwind 4 | Responsiva desde 360 px, es-MX |
 | Textos | `next-intl`, `messages/es-MX.json` | Una regla de lint (`react/jsx-no-literals`) falla si hay texto visible en JSX fuera del archivo |
-| Datos y auth | Supabase (Postgres, Auth, RLS) | Migraciones en `supabase/migrations/` |
+| Datos y auth | Postgres (Railway) con RLS; sesión propia | Migraciones en `supabase/migrations/` (nombre histórico), aplicadas con `scripts/migrate.mjs` |
 | Pruebas | Vitest (lógica y componentes), Postgres real (permisos), Playwright (flujos) | `pnpm test`, `pnpm test:rls`, `pnpm test:e2e` |
-| CI | GitHub Actions (`.github/workflows/ci.yml`) | Tipos, lint, pruebas, build, permisos y e2e con Supabase local |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) | Tipos, lint, pruebas, build, permisos y e2e con Postgres y Mailpit |
 
 ## Flujo de datos
 
-- Las pantallas son Server Components que leen con el cliente de Supabase de la persona (`src/lib/supabase/server.ts`). Nunca se usa la llave de servicio: **toda lectura y escritura pasa por RLS**.
+- Las pantallas son Server Components que leen con el cliente de datos de la persona (`src/lib/db/server.ts`), que tiene la forma de `supabase-js` pero va directo a Postgres. Cada consulta corre en una transacción con `set local role authenticated` y las claims de la persona: **toda lectura y escritura pasa por RLS**. El rol `service_role` solo lo usa la tarea programada de avisos.
 - Las escrituras son Server Actions (`actions.ts` junto a cada pantalla). Las que tocan varias tablas o reglas (crear hogar, invitar, aceptar, cambiar rol) son funciones SQL `security definer` expuestas como RPC.
-- `src/proxy.ts` refresca la sesión en cada petición y manda a `/entrar` a quien no la tenga en `/hogar` o `/crear-hogar`.
+- `src/proxy.ts` verifica la cookie de sesión y manda a `/entrar` a quien no la tenga en `/hogar` o `/crear-hogar`.
 
 ## Inicio de sesión
 
-Sin contraseña: correo → código de 6 dígitos (o enlace del mismo correo). El enlace cae en `/auth/confirm`, que canjea el token y redirige solo a rutas internas (`src/lib/safe-redirect.ts`). El código es la vía principal porque en el celular el enlace suele abrirse en otro navegador. La plantilla del correo está en `supabase/templates/codigo.html`.
+Sin contraseña: correo → código de 6 dígitos. El código se guarda solo como hash (`login_codes`), vence a los 10 minutos, se quema a los 5 intentos fallidos y hay un tope de solicitudes por correo y por IP. Al acertar se crea la cuenta (primera vez) y una cookie firmada con `SESSION_SECRET` (`HttpOnly`, `SameSite=Lax`, 30 días). Ver `src/lib/auth/`. El correo con el código sale por el mismo SMTP que el plan semanal.
 
 ## Invitaciones
 

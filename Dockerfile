@@ -6,8 +6,6 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 # Las variables NEXT_PUBLIC_* se incrustan al compilar: Railway las pasa como argumentos.
-ARG NEXT_PUBLIC_SUPABASE_URL
-ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
 ARG NEXT_PUBLIC_APP_URL
 RUN pnpm build
 ENV NODE_ENV=production

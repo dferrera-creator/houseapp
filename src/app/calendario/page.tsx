@@ -8,7 +8,7 @@ import { addDays, parseYmd, todayInTz } from '@/lib/onboarding/time';
 import { culturalForWeek } from '@/lib/ritual/cultural';
 import { loadWeekEvents } from '@/lib/ritual/data';
 import { mondayOf, ymdKey } from '@/lib/ritual/week';
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/db/server';
 
 export default async function CalendarioPage({ searchParams }: { searchParams: Promise<{ desde?: string; culturales?: string }> }) {
   const { household } = await getMyHousehold();

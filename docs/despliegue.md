@@ -1,42 +1,43 @@
 # Despliegue en Railway
 
-Estado: **preparado, todavía no funcional.** La app aún usa Supabase para el inicio de sesión y los datos. Un Postgres de Railway no trae esas piezas, así que desplegar hoy solo dejaría la base lista y la app sin poder entrar. Lo que falta está en "Siguiente paso".
+La app corre solo con **Postgres + SMTP**: no usa Supabase. Las migraciones están en `supabase/migrations/` (el nombre de la carpeta es histórico) y se aplican con `scripts/migrate.mjs`.
 
-## Lo que ya está
+## Piezas
 
 | Archivo | Para qué |
 |---|---|
 | `Dockerfile` | Instala, compila y arranca la app (`pnpm start`, puerto `PORT`) |
 | `railway.json` | Usa el Dockerfile, corre las migraciones antes de cada despliegue y revisa `/api/health` |
-| `scripts/migrate.mjs` | Aplica `supabase/migrations/*.sql` a un Postgres común y las registra en `schema_migrations`. Se puede correr varias veces sin repetir nada |
-| `src/app/api/health/route.ts` | Chequeo de salud que no toca la base |
+| `scripts/migrate.mjs` | Aplica el shim de roles y `supabase/migrations/*.sql` a un Postgres común. Idempotente, con candado |
+| `src/lib/db/` | Capa de datos: cada consulta corre en una transacción con `set local role` y las claims de la persona, así las políticas RLS siguen decidiendo quién ve qué |
+| `src/lib/auth/` | Sesión propia: código de 6 dígitos por correo (hash, 10 min, 5 intentos) y cookie firmada |
 
-Probado: el script aplica las 4 migraciones en una base nueva, la segunda corrida no hace nada y sin `DATABASE_URL` falla con un mensaje claro. **No probado:** `docker build` ni el despliegue en Railway (mi entorno no llega a Docker Hub ni a Railway).
+## Pasos en Railway
 
-## Pasos tuyos en Railway
+1. Proyecto con **PostgreSQL** y un servicio desde este repositorio.
+2. Variables del servicio de la app:
 
-1. Crea un proyecto y agrega **PostgreSQL**.
-2. Agrega un servicio desde este repositorio (rama `claude/blissful-keller-4lqbnf` hasta que se fusione a `main`).
-3. En el servicio de la app, define `DATABASE_URL` como referencia al Postgres (`${{Postgres.DATABASE_URL}}`).
-4. Cuando el siguiente paso esté hecho, define también `NEXT_PUBLIC_APP_URL`, `SMTP_URL` y `MAIL_FROM` (ver `docs/desarrollo.md`).
+| Variable | Valor |
+|---|---|
+| `DATABASE_URL` | Referencia al Postgres: `${{Postgres.DATABASE_URL}}` |
+| `SESSION_SECRET` | Cadena larga al azar (≥ 32 caracteres). `openssl rand -base64 48` |
+| `APP_SECRET` | Otra cadena larga al azar (≥ 16) |
+| `CRON_SECRET` | Otra cadena larga al azar (≥ 16) |
+| `NEXT_PUBLIC_APP_URL` | La URL pública del servicio, con `https://` y sin `/` al final |
+| `SMTP_URL` | La del proveedor de correo, p. ej. `smtps://usuario:clave@smtp.proveedor.com:465` |
+| `MAIL_FROM` | `Casa en orden <correo@tu-dominio>` |
+| `CRON_ALLOW_NOW` | `false` |
+| `DATABASE_SSL` | `true` solo si la conexión lo exige |
 
-`DATABASE_SSL=true` solo si la conexión lo pide. Las migraciones crean los roles `anon` y `authenticated`: el usuario de Railway debe poder crear roles (el de Postgres de Railway puede).
+3. Desplegar. Antes de arrancar, Railway corre `node scripts/migrate.mjs`.
+4. Tarea programada (servicio cron de Railway) que llame cada ~15 minutos a `GET /api/cron/avisos` con `Authorization: Bearer <CRON_SECRET>`.
 
-## Siguiente paso: quitar la dependencia de Supabase
+El usuario de Postgres de Railway puede crear roles, que es lo que necesitan las migraciones (`anon`, `authenticated`, `service_role`).
 
-Se conserva la base de permisos (RLS) y sus 149 pruebas; cambia cómo la app llega a ella.
+## Correo
 
-1. **Datos:** conexión directa con `pg`. Cada petición abre una transacción con `set local role authenticated` y las claims de la persona, igual que ya hacen las pruebas de permisos. Así las políticas siguen decidiendo quién ve qué.
-2. **Sesión:** cookie firmada y tabla de códigos de un solo uso. El código de 6 dígitos sale por el mismo SMTP del plan semanal. Se reemplazan `src/lib/supabase/*`, `src/proxy.ts` y las acciones de `src/app/entrar`.
-3. **Llamadas a `supabase-js`:** unas 40; se reescriben contra una capa pequeña con la misma forma (`from/select/eq/rpc`) para no tocar las pantallas.
-4. **Pruebas:** se actualizan las e2e y el CI ya no necesita `supabase start`, solo Postgres y Mailpit.
+Sin SMTP real nadie puede entrar: el código de acceso llega por correo. Propuesta: Resend por SMTP.
 
-Estimación: de 1.5 a 3 horas de construcción. Va como plan de sprint propio antes de empezar.
+## Local
 
-## Ruta rápida con Supabase (la que se usa hoy)
-
-`railway.json` ya no corre `scripts/migrate.mjs` antes de cada despliegue: ese script es para un Postgres común y, contra Supabase, intentaría recrear roles y el esquema `auth`. Con Supabase las migraciones se aplican aparte: `supabase link` + `supabase db push`, o pegando en el editor SQL de Supabase, en orden, los archivos de `supabase/migrations/`.
-
-## Aplicar todo de una vez en Supabase
-
-`supabase/todas-las-migraciones.sql` es la suma de `supabase/migrations/*.sql` en orden, para pegar en el editor SQL de un proyecto nuevo. Se regenera con `cat supabase/migrations/*.sql > supabase/todas-las-migraciones.sql` cada vez que se agrega una migración.
+`.env.example` lista las variables. Con un Postgres vacío: `node scripts/migrate.mjs`, `pnpm build`, `pnpm start`. Mailpit en el puerto SMTP 1025 para ver los correos.
