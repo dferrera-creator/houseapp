@@ -32,3 +32,7 @@ Se conserva la base de permisos (RLS) y sus 149 pruebas; cambia cómo la app lle
 4. **Pruebas:** se actualizan las e2e y el CI ya no necesita `supabase start`, solo Postgres y Mailpit.
 
 Estimación: de 1.5 a 3 horas de construcción. Va como plan de sprint propio antes de empezar.
+
+## Ruta rápida con Supabase (la que se usa hoy)
+
+`railway.json` ya no corre `scripts/migrate.mjs` antes de cada despliegue: ese script es para un Postgres común y, contra Supabase, intentaría recrear roles y el esquema `auth`. Con Supabase las migraciones se aplican aparte: `supabase link` + `supabase db push`, o pegando en el editor SQL de Supabase, en orden, los archivos de `supabase/migrations/`.
