@@ -75,7 +75,8 @@
       "forbidden": "Solo el administrador puede agregar integrantes.",
       "full": "Un hogar puede tener hasta 6 integrantes con color en esta versión. Quita a alguien para agregar otra persona.",
       "edit": "No pudimos guardar el cambio. Revisa los datos e inténtalo de nuevo.",
-      "age": "La edad va de 0 a 17 años, o déjala vacía."
+      "age": "La edad va de 0 a 17 años, o déjala vacía.",
+      "email": "Escribe un correo válido, por ejemplo nombre@correo.com."
     },
     "edit": "Editar",
     "remove": "Quitar",
@@ -86,7 +87,9 @@
     "age": "Edad (opcional)",
     "removed": "{name} ya no está en el hogar.",
     "saved": "Cambios guardados.",
-    "ageYears": "{n, plural, =0 {Menos de 1 año} one {# año} other {# años}}"
+    "ageYears": "{n, plural, =0 {Menos de 1 año} one {# año} other {# años}}",
+    "email": "Correo (opcional)",
+    "emailHint": "Aquí recibe el plan de la semana. Si no lo escribes, no le llegará."
   },
   "invite": {
     "title": "Invitar a {name}",
@@ -472,6 +475,16 @@
       "forbidden": "Solo el administrador puede enviar el plan.",
       "mail": "El plan se guardó, pero no pudimos enviar el correo a {names}. Inténtalo de nuevo en un momento.",
       "generic": "No pudimos enviar el plan. Revisa tu conexión e inténtalo de nuevo."
-    }
+    },
+    "weekRange": "{from} al {to}"
+  },
+  "email": {
+    "subject": "Plan de {household}: semana del {week}",
+    "intro": "Hola, {name}. Este es el plan de la semana del {week}.",
+    "listTitle": "Lista de compras",
+    "weekTitle": "La semana",
+    "noItems": "No hay nada en la lista.",
+    "noEvents": "No hay eventos.",
+    "footer": "Enviado desde Casa en orden por la administración de {household}."
   }
 }

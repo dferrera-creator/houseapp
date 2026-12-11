@@ -188,3 +188,27 @@ describe('record_plan_send', () => {
     });
   });
 });
+
+describe('plan_recipients', () => {
+  it('el administrador ve a todos sus integrantes, con y sin correo, y nadie de otro hogar', async () => {
+    await as(actors.aAdmin, async (s) => {
+      const r = await s.run(`select public.plan_recipients() as r`);
+      expect(r.error).toBeNull();
+      const rows = r.rows[0]!.r as { member_id: string; name: string; email: string | null }[];
+      expect(rows).toHaveLength(4);
+      expect(rows.filter((x) => x.email).map((x) => x.email).sort()).toEqual(
+        ['aadmin@example.com', 'abuela-a@example.com', 'amember@example.com', 'astaff@example.com']);
+      expect(JSON.stringify(rows)).not.toMatch(/-b@|badmin|bmember|bstaff/);
+    });
+  });
+  it.each(['aMember', 'aStaff', 'outsider'] as const)('%s no puede pedirlos', async (who) => {
+    await as(actors[who], async (s) => {
+      expect((await s.run(`select public.plan_recipients()`)).error).toMatch(/^42501/);
+    });
+  });
+  it('anónimo tampoco', async () => {
+    await as(actors.anon, async (s) => {
+      expect((await s.run(`select public.plan_recipients()`)).error).toMatch(/^42501/);
+    });
+  });
+});

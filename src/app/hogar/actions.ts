@@ -64,6 +64,9 @@ export async function editarIntegrante(memberId: string, _prev: EditarState, for
     if (!Number.isInteger(age) || age < 0 || age > 17) return { error: t('age') };
     birthYear = new Date().getFullYear() - age;
   }
+  const emailRaw = formData.get('email');
+  const email = emailRaw === null ? undefined : String(emailRaw).trim();
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: t('email') };
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('household_members')
@@ -71,6 +74,20 @@ export async function editarIntegrante(memberId: string, _prev: EditarState, for
     .eq('id', memberId)
     .select('id');
   if (error || !data || data.length === 0) return { error: t('edit') };
+  if (email !== undefined) {
+    const { data: household } = await supabase.from('household_members').select('household_id').eq('id', memberId).maybeSingle();
+    if (household) {
+      if (email === '') {
+        await supabase.from('member_contacts').delete().eq('member_id', memberId);
+      } else {
+        const { data: had } = await supabase.from('member_contacts').select('member_id').eq('member_id', memberId).maybeSingle();
+        const { error: cErr } = had
+          ? await supabase.from('member_contacts').update({ email }).eq('member_id', memberId)
+          : await supabase.from('member_contacts').insert({ member_id: memberId, household_id: household.household_id, email });
+        if (cErr) return { error: t('email') };
+      }
+    }
+  }
   revalidatePath('/hogar');
   revalidatePath('/semana');
   return { saved: true };

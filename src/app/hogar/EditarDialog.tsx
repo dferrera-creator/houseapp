@@ -5,7 +5,18 @@ import { useActionState, useState } from 'react';
 import { Button, Dialog, Notice, Select, TextField } from '@/components/ui';
 import { editarIntegrante, type EditarState } from './actions';
 
-export function EditarDialog({ memberId, name, age }: { memberId: string; name: string; age: number | null }) {
+export function EditarDialog({
+  memberId,
+  name,
+  age,
+  email,
+}: {
+  memberId: string;
+  name: string;
+  age: number | null;
+  /** undefined: no se puede cambiar el correo; string: el correo actual (vacío si no tiene). */
+  email?: string;
+}) {
   const t = useTranslations('household');
   const to = useTranslations('onboarding');
   const tc = useTranslations('common');
@@ -31,6 +42,9 @@ export function EditarDialog({ memberId, name, age }: { memberId: string; name: 
               ...Array.from({ length: 18 }, (_, n) => ({ value: String(n), label: to('kids.ageOption', { n }) })),
             ]}
           />
+          {email !== undefined && (
+            <TextField name="email" type="email" label={t('email')} hint={t('emailHint')} defaultValue={email} maxLength={254} autoComplete="off" />
+          )}
           <Button type="submit" variant="primario" pending={pending}>
             {t('save')}
           </Button>

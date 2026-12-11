@@ -4,6 +4,7 @@ import { EditarDialog } from '@/app/hogar/EditarDialog';
 import { InvitarDialog } from '@/app/hogar/InvitarDialog';
 import { QuitarDialog } from '@/app/hogar/QuitarDialog';
 import type { getMyHousehold, Role } from '@/lib/household';
+import { createClient } from '@/lib/supabase/server';
 
 type Household = NonNullable<Awaited<ReturnType<typeof getMyHousehold>>['household']>;
 
@@ -15,6 +16,12 @@ export async function MembersPanel({ household, lead }: { household: Household; 
   const isAdmin = household.myRole === 'admin';
   const onlyMe = household.members.length === 1;
   const year = new Date().getFullYear();
+  const contacts = new Map<string, string>();
+  if (isAdmin) {
+    const supabase = await createClient();
+    const { data } = await supabase.from('member_contacts').select('member_id, email');
+    for (const c of data ?? []) contacts.set(c.member_id as string, c.email as string);
+  }
 
   return (
     <div>
@@ -50,7 +57,7 @@ export async function MembersPanel({ household, lead }: { household: Household; 
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-1">
-                {(isAdmin || isMe) && <EditarDialog memberId={m.id} name={m.display_name} age={m.birth_year === null ? null : Math.max(0, year - m.birth_year)} />}
+                {(isAdmin || isMe) && <EditarDialog memberId={m.id} name={m.display_name} age={m.birth_year === null ? null : Math.max(0, year - m.birth_year)} email={isAdmin && !m.user_id ? (contacts.get(m.id) ?? '') : undefined} />}
                 {isAdmin && m.role !== 'admin' && <QuitarDialog memberId={m.id} name={m.display_name} />}
                 {isAdmin && !m.user_id && <InvitarDialog memberId={m.id} memberName={m.display_name} hasPending={Boolean(pending)} />}
               </div>

@@ -10,6 +10,7 @@ import { culturalForWeek } from '@/lib/ritual/cultural';
 import { itemsOf, loadWeekEvents, planList } from '@/lib/ritual/data';
 import { planTargetWeek, ymdKey } from '@/lib/ritual/week';
 import { createClient } from '@/lib/supabase/server';
+import { destinatarios, } from './actions';
 import { EnviarPlan } from './EnviarPlan';
 import { InicioRitual } from './InicioRitual';
 
@@ -83,7 +84,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             <li>{t('summaryEvents', { n: events.length })}</li>
           </ul>
           {isAdmin ? (
-            <EnviarPlan weekStart={ymdKey(target)} members={household.members.map((m) => ({ id: m.id, name: m.display_name }))} />
+            <EnviarPlan weekStart={ymdKey(target)} {...(await destinatarios())} />
           ) : (
             <p className="mt-6 text-niebla">{t('onlyAdmin')}</p>
           )}
