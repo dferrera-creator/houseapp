@@ -3,6 +3,8 @@ import { addDays, todayInTz, ymdToString, zonedTimeToUtc } from '../../src/lib/o
 import { planTargetWeek } from '../../src/lib/ritual/week';
 import { newHousehold, t, waitForMail } from './helpers';
 
+const noOverflow = (p: import('@playwright/test').Page) => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+
 test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar al desactivarlo', async ({ page, browser }) => {
   const adminEmail = await newHousehold(page, 'Rosa', { kids: [{ name: 'Sofía', age: 7 }] });
   await page.getByRole('link', { name: t.nav.plan }).click();
@@ -20,6 +22,7 @@ test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar
   await page.getByRole('button', { name: t.plan.send }).click();
   await expect(page.getByText(t.plan.sent, { exact: true })).toBeVisible();
 
+  expect(await noOverflow(page)).toBe(true); // paso 3 con enlace y avisos, sin desbordar
   const url = (await page.getByTestId('enlace-url').textContent())!.trim();
   expect(url).toMatch(/\/p\/[A-Za-z0-9_-]{32}$/);
 
@@ -35,6 +38,7 @@ test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar
   await expect(view.locator('body')).not.toContainText('Sofía');
   await expect(view.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await expect(view.getByRole('button')).toHaveCount(0); // solo lectura
+  expect(await noOverflow(view)).toBe(true);
 
   // El administrador activa los nombres de menores.
   await page.getByLabel(t.share.showKids).check();
