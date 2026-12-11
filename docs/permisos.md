@@ -97,3 +97,10 @@ Toda tabla con datos del hogar lleva `household_id`, RLS activado y políticas b
 | `get_shared_plan(hash)` | sí | sí | sí | sí, solo con token válido; devuelve la versión pública |
 | `notification_log` | no | no | no | no (solo servicio) |
 | `service_*` | no | no | no | no (solo `service_role`) |
+
+## Fase 8: presupuesto y mascotas
+
+| Tabla | Administrador | Integrante | Personal de apoyo | Otro hogar |
+|---|---|---|---|---|
+| `transactions`, `budgets` | leer y escribir | leer y escribir | nada | nada |
+| `pets`, `pet_records` | leer y escribir | leer y escribir | solo leer | nada |

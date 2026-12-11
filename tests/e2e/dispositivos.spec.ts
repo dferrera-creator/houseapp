@@ -14,7 +14,7 @@ const DEVICES = [
   { name: 'pantalla-grande', width: 1920, height: 1080 },
 ] as const;
 
-const ROUTES = ['/plan', '/lista', '/calendario', '/finanzas', '/tareas', '/hogar', '/despensa'];
+const ROUTES = ['/plan', '/lista', '/calendario', '/finanzas', '/finanzas?vista=movimientos', '/finanzas?vista=pagos', '/tareas', '/mascotas', '/hogar', '/despensa'];
 
 const overflow = (p: Page) =>
   p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -33,7 +33,7 @@ test('todas las pantallas se adaptan a teléfono, tableta, laptop y pantalla gra
   await d.getByLabel(t.chores.fieldTitle).fill('Sacar la basura');
   await d.getByRole('button', { name: t.chores.save }).click();
   await expect(d).toBeHidden();
-  await page.goto('/finanzas');
+  await page.goto('/finanzas?vista=pagos');
   await page.getByRole('button', { name: t.finance.add }).click();
   const f = page.getByRole('dialog', { name: t.finance.addTitle });
   await f.getByRole('button', { name: t.finance.catalog.luz }).click();
@@ -54,12 +54,12 @@ test('todas las pantallas se adaptan a teléfono, tableta, laptop y pantalla gra
         const box = await links.nth(i).boundingBox();
         expect(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= dev.width, `${dev.name} ${route} enlace ${i}`).toBe(true);
       }
-      if (shots && ['/calendario', '/tareas', '/lista'].includes(route)) {
+      if (shots && ['/calendario', '/tareas', '/lista', '/finanzas', '/mascotas', '/plan'].includes(route)) {
         await page.screenshot({ path: `${shots}/${dev.name}${route.replace('/', '-')}.png`, fullPage: false });
       }
     }
     // Un diálogo cabe en pantalla incluso en un teléfono horizontal (360 px de alto).
-    await page.goto('/finanzas');
+    await page.goto('/finanzas?vista=pagos');
     await page.getByRole('button', { name: t.finance.add }).click();
     const dlg = page.getByRole('dialog', { name: t.finance.addTitle });
     const box = await dlg.boundingBox();

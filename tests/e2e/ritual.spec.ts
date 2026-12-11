@@ -119,8 +119,11 @@ test('un evento semanal se repite en las semanas siguientes y se quita con confi
   await expect(page.getByText('Natación', { exact: true })).toBeVisible();
 
   // Una semana después, el evento semanal se repite.
-  await page.getByRole('link', { name: t.calendar.navNext.dia }).click();
-  for (let i = 0; i < 6; i++) await page.getByRole('link', { name: t.calendar.navNext.dia }).click();
+  for (let i = 0; i < 7; i++) {
+    const antes = page.url();
+    await page.getByRole('link', { name: t.calendar.navNext.dia }).click();
+    await page.waitForURL((u) => u.toString() !== antes);
+  }
   await expect(page.getByText('Natación', { exact: true })).toBeVisible();
   await expect(page.getByText(new RegExp(t.calendar.repeats))).toBeVisible();
 

@@ -111,7 +111,7 @@ export default async function CalendarioPage({ searchParams }: { searchParams: P
           ))}
         </nav>
       </div>
-      <p className="mt-4 text-titulo-3 font-bold capitalize" aria-live="polite">{title}</p>
+      <p className="mt-4 text-titulo-3 font-bold first-letter:uppercase" aria-live="polite">{title}</p>
       <p className="mt-1">
         <Link className="inline-flex min-h-11 items-center font-semibold text-pino hover:underline" href={`/calendario?vista=${vista}&fecha=${refKey}${showCultural ? '&culturales=no' : ''}`}>
           {showCultural ? t('culturalHide') : t('culturalShow')}

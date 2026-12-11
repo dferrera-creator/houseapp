@@ -98,7 +98,7 @@ export default async function FinanzasPage({ searchParams }: { searchParams: Pro
             <Link href={href(vista, monthKey(prev.y, prev.m))} aria-label={t('month.prev')} className="inline-flex size-11 items-center justify-center rounded-full bg-white shadow">
               <Icon name="chevronLeft" size={20} />
             </Link>
-            <p className="text-destacado font-bold capitalize" aria-live="polite">{monthLabel}</p>
+            <p className="text-destacado font-bold first-letter:uppercase" aria-live="polite">{monthLabel}</p>
             <Link href={href(vista, monthKey(next.y, next.m))} aria-label={t('month.next')} className="inline-flex size-11 items-center justify-center rounded-full bg-white shadow">
               <Icon name="chevronRight" size={20} />
             </Link>
@@ -200,7 +200,7 @@ export default async function FinanzasPage({ searchParams }: { searchParams: Pro
             <div className="space-y-5">
               {[...new Set(txs.map((x) => x.occurred_on))].map((day) => (
                 <div key={day}>
-                  <h2 className="mb-2 font-bold capitalize text-niebla">{dateLabel(day)}</h2>
+                  <h2 className="mb-2 font-bold first-letter:uppercase text-niebla">{dateLabel(day)}</h2>
                   <Card className="!p-0">
                     <ul className="divide-y divide-[#eef1ef]">
                       {txs.filter((x) => x.occurred_on === day).map((x) => {
