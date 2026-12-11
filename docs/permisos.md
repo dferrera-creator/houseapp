@@ -35,6 +35,21 @@ Fuente de verdad: `supabase/migrations/20261214000100_hogares.sql`. Las pruebas 
 
 Editar su propia edad o nombre: cada quien en su registro; el administrador en todos. Al quitar a un integrante, sus eventos se quedan sin dueño (`on delete set null`).
 
+### Fase 2: ritual del domingo
+
+| Dato | Administrador | Integrante | Personal de apoyo |
+|---|---|---|---|
+| Despensa (`pantry_items`) | ver, crear, editar, borrar | ver, crear, editar, borrar | solo ver |
+| Marcar comprado / "Siempre" en la lista | sí | sí | no |
+| Repetir un evento cada semana (`events.recurrence`) | sí | sí | no |
+| Correos de integrantes (`member_contacts`) | ver, crear, editar, borrar | no | no |
+| Planes enviados (`plan_sends`) | ver | ver | ver |
+| Abrir la lista de una semana (`open_week`) | sí | sí | no |
+| Ver a quién llegaría el plan (`plan_recipients`) | sí | no | no |
+| Enviar el plan (`record_plan_send`) | sí | no | no |
+
+`plan_sends` no admite escritura directa: solo `record_plan_send`. Las dos funciones de plan leen `auth.users` por dentro y nunca devuelven correos de otro hogar (probado).
+
 Hogar ajeno: ninguna lectura ni escritura, para ningún rol. Sin sesión (`anon`): sin acceso a las tablas; solo `get_invitation_preview`.
 
 ## Cómo está construido
