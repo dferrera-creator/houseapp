@@ -59,3 +59,14 @@ describe('eventsForWeek', () => {
     expect(eventsForWeek([a, b], { y: 2027, m: 1, d: 4 }, tz).map((o) => o.id)).toEqual(['b', 'a']);
   });
 });
+
+import { PANTRY_BASICS } from '@/lib/ritual/pantry';
+import es from '../messages/es-MX.json';
+
+describe('despensa: básicos', () => {
+  it('hay básicos, sin repetirse, y todos tienen nombre en es-MX', () => {
+    expect(PANTRY_BASICS.length).toBeGreaterThan(5);
+    expect(new Set(PANTRY_BASICS.map((b) => b.id)).size).toBe(PANTRY_BASICS.length);
+    for (const b of PANTRY_BASICS) expect((es.catalog as Record<string, string>)[b.id], b.id).toBeTruthy();
+  });
+});

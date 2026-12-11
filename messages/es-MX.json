@@ -341,5 +341,33 @@
       "forbidden": "Solo el administrador y los integrantes pueden cambiar la lista.",
       "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
     }
+  },
+  "pantry": {
+    "title": "Despensa",
+    "lead": "Marca lo que se acabó. Lo que falta pasa solo a la lista de compras.",
+    "empty": "Todavía no hay nada aquí. Agrega lo que siempre tienes en casa o empieza con los básicos.",
+    "addBasics": "Agregar los básicos",
+    "basicsAdded": "Agregamos {n, plural, one {# producto} other {# productos}} a tu despensa.",
+    "have": "Tengo",
+    "missing": "Me falta",
+    "statusHave": "{name}: tengo",
+    "statusMissing": "{name}: me falta",
+    "inList": "Ya está en la lista de compras.",
+    "markMissing": "Me falta {name}",
+    "markHave": "Ya tengo {name}",
+    "remove": "Quitar",
+    "removeItem": "Quitar {name} de la despensa",
+    "add": "Agregar a la despensa",
+    "itemName": "Producto",
+    "itemStore": "Tienda",
+    "added": "{name} se agregó a la despensa.",
+    "toList": "Ir a la lista de compras",
+    "readOnly": "Puedes ver la despensa, pero solo el administrador y los integrantes la cambian.",
+    "errors": {
+      "name": "Escribe el nombre del producto, de 1 a 80 caracteres.",
+      "duplicate": "Ese producto ya está en la despensa.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar la despensa.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }
