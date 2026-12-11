@@ -78,6 +78,7 @@ jobs:
             echo "NEXT_PUBLIC_APP_URL=http://localhost:3000"
             echo "SMTP_URL=smtp://127.0.0.1:54325"
             echo "MAIL_FROM=Casa en orden <plan@example.com>"
+            echo "APP_SECRET=ci-secret-0123456789-abcdef"
           } > .env.local
           cat .env.local | sed 's/=.*KEY.*/=***/' >/dev/null
       - run: pnpm exec playwright install --with-deps chromium

@@ -5,11 +5,12 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { getMyHousehold } from '@/lib/household';
 import { sendMails } from '@/lib/mail';
-import { addDays, parseYmd } from '@/lib/onboarding/time';
-import { culturalForWeek } from '@/lib/ritual/cultural';
+import { addDays, parseYmd, todayInTz } from '@/lib/onboarding/time';
 import { itemsOf, loadWeekEvents } from '@/lib/ritual/data';
-import { buildPlanEmail, type PlanSnapshot } from '@/lib/ritual/plan-email';
+import { buildPlanEmail } from '@/lib/ritual/plan-email';
+import { buildSnapshots } from '@/lib/ritual/snapshot';
 import { ymdKey } from '@/lib/ritual/week';
+import { ensureLink } from '@/lib/share/link';
 import { createClient } from '@/lib/supabase/server';
 
 export type EnviarState = {
@@ -52,24 +53,25 @@ export async function enviarPlan(_prev: EnviarState, formData: FormData): Promis
     .maybeSingle();
   const items = list ? await itemsOf(supabase, list.id) : [];
   const events = await loadWeekEvents(supabase, household.id, start, tz);
-  const byId = new Map(household.members.map((m) => [m.id, m.display_name]));
-  const timeFmt = new Intl.DateTimeFormat('es-MX', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
-
-  const snapshot: PlanSnapshot = {
+  const tr0 = (k: string) => t(k as never);
+  const { full: snapshot, scrubbed } = buildSnapshots({
     household: household.name,
     weekStart: parsed.data.week,
-    items: items.map((i) => ({ name: i.name, quantity: i.quantity, store: i.store })),
-    events: events.map((e) => ({
-      date: e.date,
-      label: e.all_day ? t('calendar.allDay') : timeFmt.format(new Date(e.startsAt)),
-      title: e.title,
-      who: e.member_id ? (byId.get(e.member_id) ?? t('calendar.everyone')) : t('calendar.everyone'),
-    })),
-    cultural: culturalForWeek(start).map((c) => ({ date: c.date, name: t(`cultural.${c.id}`) })),
-  };
+    tz,
+    items,
+    events,
+    members: household.members,
+    year: todayInTz(new Date(), tz).y,
+    t: tr0,
+  });
 
-  const { data, error } = await supabase.rpc('record_plan_send', { p_week_start: parsed.data.week, p_snapshot: snapshot });
+  const { data, error } = await supabase.rpc('record_plan_send', {
+    p_week_start: parsed.data.week,
+    p_snapshot: snapshot,
+    p_snapshot_public: scrubbed,
+  });
   if (error) return { error: error.code === '42501' ? t('plan.errors.forbidden') : t('plan.errors.generic') };
+  await ensureLink(supabase);
   const recipients = ((data ?? []) as Recipient[]).filter((r) => r.email);
 
   const fmt = await getFormatter();

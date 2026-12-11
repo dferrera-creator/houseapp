@@ -494,5 +494,31 @@
     "noItems": "No hay nada en la lista.",
     "noEvents": "No hay eventos.",
     "footer": "Enviado desde Casa en orden por la administración de {household}."
+  },
+  "share": {
+    "aKid": "un peque",
+    "title": "Enlace para la familia",
+    "none": "No hay un enlace activo. Crea uno para que tu familia vea el plan sin instalar nada.",
+    "lead": "Cualquiera que tenga este enlace puede ver el último plan enviado, sin iniciar sesión.",
+    "create": "Crear enlace",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "regenerate": "Crear otro enlace",
+    "deactivate": "Desactivar enlace",
+    "showKids": "Mostrar nombres de menores",
+    "save": "Guardar",
+    "kidsHint": "Sin esta opción, el enlace dice \"un peque\" en lugar de sus nombres. El correo siempre lleva los nombres.",
+    "viewTitle": "Plan de {household}",
+    "weekOf": "Semana del {from} al {to}",
+    "sentOn": "Enviado el {date}",
+    "listTitle": "Lista de compras",
+    "weekTitle": "La semana",
+    "noItems": "No hay nada en la lista.",
+    "noEvents": "No hay eventos.",
+    "noPlan": "Todavía no hay un plan enviado. Cuando la administración lo envíe, aparecerá aquí.",
+    "inactiveTitle": "Este enlace ya no está activo",
+    "inactiveBody": "Pide a quien administra tu hogar que te comparta el enlace nuevo.",
+    "tooMany": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+    "readOnly": "Solo lectura"
   }
 }

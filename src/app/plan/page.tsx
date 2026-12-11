@@ -13,6 +13,8 @@ import { computeStreak } from '@/lib/ritual/streak';
 import { planTargetWeek, ymdKey } from '@/lib/ritual/week';
 import { createClient } from '@/lib/supabase/server';
 import { destinatarios, } from './actions';
+import { activeLink } from '@/lib/share/link';
+import { EnlaceCompartido } from './EnlaceCompartido';
 import { EnviarPlan } from './EnviarPlan';
 import { InicioRitual } from './InicioRitual';
 
@@ -87,7 +89,10 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
           </ul>
           <Racha streak={computeStreak(await sentWeeks(supabase, household.id), today)} />
           {isAdmin ? (
-            <EnviarPlan weekStart={ymdKey(target)} {...(await destinatarios())} />
+            <>
+              <EnviarPlan weekStart={ymdKey(target)} {...(await destinatarios())} />
+              <EnlaceCompartidoServidor />
+            </>
           ) : (
             <p className="mt-6 text-niebla">{t('onlyAdmin')}</p>
           )}
@@ -108,4 +113,9 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
       </div>
     </AppShell>
   );
+}
+
+async function EnlaceCompartidoServidor() {
+  const link = await activeLink(await createClient());
+  return <EnlaceCompartido url={link?.url ?? null} showKids={link?.showKids ?? false} />;
 }
