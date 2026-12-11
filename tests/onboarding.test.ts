@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import { CATALOG } from '@/lib/onboarding/catalog';
 import { generateShoppingList, generateWeek, MAX_ITEMS, personEquivalents } from '@/lib/onboarding/generate';
+import { buildOnboardingPayload, type Translate } from '@/lib/onboarding/payload';
 import { addDays, todayInTz, weekday, zonedTimeToUtc } from '@/lib/onboarding/time';
 import type { Answers } from '@/lib/onboarding/types';
 
@@ -185,5 +187,38 @@ describe('primera semana', () => {
       expect(ev.filter((e) => e.kind === 'plan')).toHaveLength(1);
       expect(ev.some((e) => e.kind === 'escuela')).toBe(false);
     }
+  });
+});
+
+describe('carga útil para guardar', () => {
+  const t = createTranslator({ locale: 'es-MX', messages: es }) as unknown as Translate;
+  const a: Answers = { size: 4, kids: [{ name: 'Mateo', age: 7 }, { name: 'Inés', age: 1 }], shop: 'ambos', planDay: 0 };
+  const now = new Date('2027-01-06T18:00:00Z'); // miércoles 12:00 en CDMX
+  const p = buildOnboardingPayload(a, now, 'America/Mexico_City', t);
+
+  it('fecha de inicio en la zona del hogar y respuestas tal cual', () => {
+    expect(p.p_week_start).toBe('2027-01-06');
+    expect([p.p_size, p.p_shop, p.p_plan_day]).toEqual([4, 'ambos', 0]);
+    expect(p.p_kids).toEqual([{ name: 'Mateo', age: 7 }, { name: 'Inés', age: 1 }]);
+  });
+  it('nombres y cantidades salen localizados', () => {
+    const by = Object.fromEntries(p.p_items.map((i) => [i.name, i.quantity]));
+    expect(by['Jitomate']).toMatch(/^\d+(\.\d+)? kg$/);
+    expect(by['Pañales']).toBe('1 paquete');
+    expect(by['Leche']).toMatch(/ l$/);
+    expect(by['Huevo']).toMatch(/ piezas$/);
+    expect(p.p_items.every((i) => !i.name.includes('{') && !i.quantity.includes('{'))).toBe(true);
+  });
+  it('los eventos tienen título en español y dueño por índice de niño', () => {
+    const school = p.p_events.filter((e) => e.kind === 'escuela');
+    expect(school.length).toBeGreaterThan(0);
+    for (const e of school) expect(e.title).toBe('Escuela de Mateo');
+    expect(school.every((e) => e.kid_index === 0)).toBe(true);
+    expect(p.p_events.map((e) => e.title)).toEqual(expect.arrayContaining(['Plan de la semana', 'Mandado en el tianguis', 'Mandado en el súper']));
+  });
+  it('cabe en los límites de la función SQL', () => {
+    expect(p.p_items.length).toBeLessThanOrEqual(60);
+    expect(p.p_events.length).toBeLessThanOrEqual(80);
+    expect(p.p_items.every((i) => i.name.length <= 80 && i.quantity.length <= 30)).toBe(true);
   });
 });

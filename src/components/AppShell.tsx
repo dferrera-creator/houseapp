@@ -1,14 +1,44 @@
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Button } from '@/components/ui';
 import { signOut } from '@/app/entrar/actions';
+import { Button } from '@/components/ui';
 
-/** Marco de las pantallas con sesión: nombre de la app, salir y el contenido. */
-export async function AppShell({ children, signedIn = false }: { children: React.ReactNode; signedIn?: boolean }) {
+/** Marco de las pantallas: nombre de la app, navegación (con hogar) y salir. */
+export async function AppShell({
+  children,
+  signedIn = false,
+  current,
+}: {
+  children: React.ReactNode;
+  signedIn?: boolean;
+  current?: 'semana' | 'hogar';
+}) {
   const t = await getTranslations('common');
+  const tn = await getTranslations('nav');
+  const links = [
+    { id: 'semana' as const, href: '/semana', label: tn('week') },
+    { id: 'hogar' as const, href: '/hogar', label: tn('members') },
+  ];
   return (
     <>
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-4">
+      <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
         <span className="font-titulo text-destacado font-bold text-pino">{t('appName')}</span>
+        {current && (
+          <nav aria-label={tn('label')} className="order-last flex gap-1 sm:order-none">
+            {links.map((l) => (
+              <Link
+                key={l.id}
+                href={l.href}
+                aria-current={current === l.id ? 'page' : undefined}
+                className={`inline-flex min-h-11 items-center rounded-base px-3 font-semibold text-pino ${
+                  current === l.id ? 'bg-agua' : 'hover:bg-agua'
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        )}
         {signedIn && (
           <form action={signOut}>
             <Button type="submit" variant="discreto">

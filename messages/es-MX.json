@@ -73,8 +73,20 @@
     "errors": {
       "memberName": "Escribe el nombre del integrante, de 1 a 60 caracteres.",
       "forbidden": "Solo el administrador puede agregar integrantes.",
-      "full": "Un hogar puede tener hasta 6 integrantes con color en esta versión. Quita a alguien para agregar otra persona."
-    }
+      "full": "Un hogar puede tener hasta 6 integrantes con color en esta versión. Quita a alguien para agregar otra persona.",
+      "edit": "No pudimos guardar el cambio. Revisa los datos e inténtalo de nuevo.",
+      "age": "La edad va de 0 a 17 años, o déjala vacía."
+    },
+    "edit": "Editar",
+    "remove": "Quitar",
+    "removeConfirmTitle": "¿Quitar a {name}?",
+    "removeConfirm": "Sus eventos se quedan en la semana, sin dueño. Esta acción no se puede deshacer.",
+    "editTitle": "Editar a {name}",
+    "save": "Guardar cambio",
+    "age": "Edad (opcional)",
+    "removed": "{name} ya no está en el hogar.",
+    "saved": "Cambios guardados.",
+    "ageYears": "{n, plural, =0 {Menos de 1 año} one {# año} other {# años}}"
   },
   "invite": {
     "title": "Invitar a {name}",
@@ -199,5 +211,102 @@
     "mandadoTianguis": "Mandado en el tianguis",
     "mandadoSuper": "Mandado en el súper",
     "school": "Escuela de {name}"
+  },
+  "nav": {
+    "label": "Principal",
+    "week": "Semana",
+    "members": "Integrantes"
+  },
+  "days": {
+    "0": "Domingo",
+    "1": "Lunes",
+    "2": "Martes",
+    "3": "Miércoles",
+    "4": "Jueves",
+    "5": "Viernes",
+    "6": "Sábado"
+  },
+  "onboarding": {
+    "progress": "Pregunta {step} de {total}",
+    "back": "Atrás",
+    "next": "Continuar",
+    "finish": "Ver mi semana",
+    "size": {
+      "title": "¿Cuántas personas viven en casa?",
+      "lead": "Cuéntate a ti también.",
+      "count": "{count, plural, one {# persona} other {# personas}}",
+      "less": "Menos personas",
+      "more": "Más personas"
+    },
+    "kids": {
+      "title": "¿Hay niños en casa?",
+      "lead": "Agrega a cada niño con su edad. Si no hay niños, continúa.",
+      "name": "Nombre",
+      "age": "Edad",
+      "agePlaceholder": "Elige la edad",
+      "ageOption": "{n, plural, =0 {Menos de 1 año} one {# año} other {# años}}",
+      "add": "Agregar niño",
+      "remove": "Quitar a {name}",
+      "removeUnnamed": "Quitar niño",
+      "rowLabel": "Niño {n}"
+    },
+    "shop": {
+      "title": "¿Dónde compran?",
+      "lead": "Con esto repartimos tu lista entre tiendas.",
+      "tianguis": "En el tianguis o mercado",
+      "tianguisHint": "Fruta, verdura, carne y tortillas.",
+      "super": "En el súper",
+      "superHint": "Todo en una sola tienda.",
+      "ambos": "En los dos",
+      "ambosHint": "Lo fresco en el tianguis y lo demás en el súper."
+    },
+    "day": {
+      "title": "¿Qué día planean la semana?",
+      "lead": "Ese día revisas la lista y la semana, y avisas a la familia."
+    },
+    "errors": {
+      "childName": "Escribe el nombre de cada niño.",
+      "childAge": "Elige la edad de {name}.",
+      "childAgeUnnamed": "Elige la edad de cada niño.",
+      "tooMany": "Con {size, plural, one {# persona} other {# personas}} en casa no caben más niños. Sube el número de personas o quita a alguien.",
+      "generic": "No pudimos armar tu semana. Revisa tu conexión e inténtalo de nuevo.",
+      "invalid": "Alguna respuesta no es válida. Vuelve a la pregunta y revísala.",
+      "forbidden": "Solo el administrador del hogar puede armar la primera semana."
+    }
+  },
+  "week": {
+    "title": "Tu primera semana",
+    "lead": "La armamos con tus respuestas. Quita o cambia lo que no te sirva.",
+    "eventsTitle": "La semana",
+    "noEvents": "No hay eventos todavía.",
+    "listTitle": "Lista de compras",
+    "emptyList": "La lista está vacía. Agrega lo que necesitas comprar.",
+    "storeEmpty": "Nada para esta tienda.",
+    "remove": "Quitar",
+    "removeItem": "Quitar {name}",
+    "removeEvent": "Quitar {title}",
+    "move": "Mover",
+    "moveTitle": "Mover {title}",
+    "moveDay": "Día",
+    "moveTime": "Hora de inicio",
+    "moveSave": "Guardar cambio",
+    "addItem": "Agregar artículo",
+    "itemName": "Artículo",
+    "itemQuantity": "Cantidad (opcional)",
+    "itemStore": "Tienda",
+    "itemAdded": "{name} se agregó a la lista.",
+    "membersTitle": "Integrantes",
+    "membersLead": "Ellos aparecen con su color en la semana.",
+    "errors": {
+      "itemName": "Escribe el nombre del artículo, de 1 a 80 caracteres.",
+      "itemQuantity": "La cantidad puede tener hasta 30 caracteres.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar la lista y la semana.",
+      "moveDate": "Elige un día y una hora válidos.",
+      "noList": "Todavía no hay una lista. Completa las preguntas de bienvenida primero.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "waiting": "El administrador todavía está armando la semana. Vuelve en un rato.",
+    "freeDay": "Sin eventos",
+    "goToList": "Ir a la lista de compras"
   }
 }

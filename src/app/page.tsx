@@ -9,7 +9,7 @@ export default async function Home() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const href = user ? '/hogar' : '/entrar';
+  const href = user ? '/semana' : '/entrar';
   return (
     <AppShell signedIn={Boolean(user)}>
       <h1 className="text-titulo-1">{t('title')}</h1>

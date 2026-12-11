@@ -22,5 +22,5 @@ export async function crearHogar(_prev: CrearHogarState, formData: FormData): Pr
   const supabase = await createClient();
   const { error } = await supabase.rpc('create_household', { p_name: householdName, p_display_name: yourName });
   if (error) return { householdName, yourName, errors: { form: t('common.genericError') } };
-  redirect('/hogar');
+  redirect('/bienvenida');
 }

@@ -15,5 +15,5 @@ export async function aceptarInvitacion(token: string, _prev: AceptarState): Pro
     if (error.message.includes('already_member')) return { error: t('alreadyMember') };
     return { error: t('generic') };
   }
-  redirect('/hogar');
+  redirect('/semana');
 }

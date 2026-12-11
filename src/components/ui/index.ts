@@ -7,3 +7,4 @@ export { Checkbox } from './Checkbox';
 export { Notice } from './Notice';
 export { ToastProvider, useToast } from './Toast';
 export { Dialog } from './Dialog';
+export { SubmitButton } from './SubmitButton';

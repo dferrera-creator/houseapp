@@ -8,6 +8,7 @@ export type Member = {
   role: Role;
   color_index: number | null;
   user_id: string | null;
+  birth_year: number | null;
 };
 export type PendingInvitation = { member_id: string; expires_at: string };
 
@@ -28,19 +29,30 @@ export async function getMyHousehold() {
 
   const { data: mine } = await supabase
     .from('household_members')
-    .select('id, role, display_name, household_id, created_at, households(id, name)')
+    .select('id, role, display_name, household_id, created_at, households(id, name, timezone)')
     .eq('user_id', user.id)
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle();
   if (!mine) return { user, household: null as null };
 
-  const household = mine.households as unknown as { id: string; name: string };
+  const household = mine.households as unknown as { id: string; name: string; timezone: string };
   const { data: members } = await supabase
     .from('household_members')
-    .select('id, display_name, role, color_index, user_id')
+    .select('id, display_name, role, color_index, user_id, birth_year')
     .eq('household_id', household.id)
     .order('created_at', { ascending: true });
+
+  // Solo administración e integrantes ven las respuestas; el personal de apoyo no necesita saberlo.
+  let onboarded: boolean | null = null;
+  if (mine.role !== 'staff') {
+    const { data: answers } = await supabase
+      .from('onboarding_answers')
+      .select('household_id')
+      .eq('household_id', household.id)
+      .maybeSingle();
+    onboarded = Boolean(answers);
+  }
 
   let pending: PendingInvitation[] = [];
   if (mine.role === 'admin') {
@@ -60,6 +72,7 @@ export async function getMyHousehold() {
       ...household,
       myMemberId: mine.id,
       myRole: mine.role as Role,
+      onboarded,
       members: (members ?? []) as Member[],
       pending,
     },

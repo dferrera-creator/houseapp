@@ -49,3 +49,37 @@ export async function crearInvitacion(memberId: string, memberName: string, _pre
   revalidatePath('/hogar');
   return { link: `${env().NEXT_PUBLIC_APP_URL}/invitacion/${data as string}` };
 }
+
+export type EditarState = { error?: string; saved?: boolean };
+
+/** Cambia nombre y edad de un integrante (el administrador, o cada quien su propio registro). */
+export async function editarIntegrante(memberId: string, _prev: EditarState, formData: FormData): Promise<EditarState> {
+  const t = await getTranslations('household.errors');
+  const name = String(formData.get('name') ?? '').trim();
+  const ageRaw = String(formData.get('age') ?? '').trim();
+  if (name.length < 1 || name.length > 60) return { error: t('memberName') };
+  let birthYear: number | null = null;
+  if (ageRaw !== '') {
+    const age = Number(ageRaw);
+    if (!Number.isInteger(age) || age < 0 || age > 17) return { error: t('age') };
+    birthYear = new Date().getFullYear() - age;
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('household_members')
+    .update({ display_name: name, birth_year: birthYear })
+    .eq('id', memberId)
+    .select('id');
+  if (error || !data || data.length === 0) return { error: t('edit') };
+  revalidatePath('/hogar');
+  revalidatePath('/semana');
+  return { saved: true };
+}
+
+/** Quita a un integrante sin cuenta o con ella. Sus eventos se quedan sin dueño. */
+export async function quitarIntegrante(memberId: string): Promise<void> {
+  const supabase = await createClient();
+  await supabase.from('household_members').delete().eq('id', memberId);
+  revalidatePath('/hogar');
+  revalidatePath('/semana');
+}
