@@ -11,12 +11,13 @@ export async function AppShell({
 }: {
   children: React.ReactNode;
   signedIn?: boolean;
-  current?: 'semana' | 'hogar';
+  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar';
 }) {
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
   const links = [
-    { id: 'semana' as const, href: '/semana', label: tn('week') },
+    { id: 'semana' as const, href: '/semana', label: tn('plan') },
+    { id: 'lista' as const, href: '/lista', label: tn('list') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },
   ];
   return (

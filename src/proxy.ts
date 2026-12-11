@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/proxy';
 
-const PRIVATE_PREFIXES = ['/hogar', '/crear-hogar', '/semana', '/bienvenida'];
+const PRIVATE_PREFIXES = ['/hogar', '/crear-hogar', '/semana', '/bienvenida', '/lista', '/despensa', '/calendario', '/plan'];
 
 export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);

@@ -215,7 +215,11 @@
   "nav": {
     "label": "Principal",
     "week": "Semana",
-    "members": "Integrantes"
+    "members": "Integrantes",
+    "plan": "Plan",
+    "list": "Lista",
+    "calendar": "Calendario",
+    "pantry": "Despensa"
   },
   "days": {
     "0": "Domingo",
@@ -308,5 +312,34 @@
     "waiting": "El administrador todavía está armando la semana. Vuelve en un rato.",
     "freeDay": "Sin eventos",
     "goToList": "Ir a la lista de compras"
+  },
+  "list": {
+    "title": "Lista de compras",
+    "lead": "Marca lo que ya compraste. Lo que dejes sin marcar pasa a la semana siguiente.",
+    "weekOf": "Semana del {date}",
+    "empty": "La lista está vacía. Agrega lo que necesitas comprar.",
+    "bought": "{done} de {total} comprados",
+    "check": "Comprado: {name}",
+    "always": "Siempre",
+    "alwaysOn": "{name} se repite cada semana",
+    "alwaysOff": "{name} no se repite",
+    "alwaysToggleOn": "Repetir cada semana: {name}",
+    "alwaysToggleOff": "Dejar de repetir: {name}",
+    "remove": "Quitar",
+    "removeItem": "Quitar {name}",
+    "add": "Agregar artículo",
+    "itemName": "Artículo",
+    "itemQuantity": "Cantidad (opcional)",
+    "itemStore": "Tienda",
+    "itemAdded": "{name} se agregó a la lista.",
+    "toPantry": "Ver despensa",
+    "noAccess": "Todavía no hay lista. Pide al administrador que complete las preguntas de bienvenida.",
+    "readOnly": "Puedes ver la lista, pero solo el administrador y los integrantes la cambian.",
+    "errors": {
+      "itemName": "Escribe el nombre del artículo, de 1 a 80 caracteres.",
+      "itemQuantity": "La cantidad puede tener hasta 30 caracteres.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar la lista.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }
