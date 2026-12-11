@@ -369,5 +369,45 @@
       "forbidden": "Solo el administrador y los integrantes pueden cambiar la despensa.",
       "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
     }
+  },
+  "calendar": {
+    "title": "Calendario",
+    "lead": "Cada integrante tiene su color.",
+    "weekOf": "Del {from} al {to}",
+    "prev": "Semana anterior",
+    "next": "Semana siguiente",
+    "today": "Esta semana",
+    "noEvents": "No hay eventos esta semana. Agrega el primero.",
+    "freeDay": "Sin eventos",
+    "allDay": "Todo el día",
+    "repeats": "Se repite cada semana",
+    "everyone": "Toda la familia",
+    "add": "Agregar evento",
+    "addTitle": "Nuevo evento",
+    "edit": "Editar",
+    "editTitle": "Editar {title}",
+    "editAria": "Editar {title}",
+    "remove": "Quitar",
+    "removeAria": "Quitar {title}",
+    "removeTitle": "¿Quitar {title}?",
+    "removeConfirm": "Se quita este evento.",
+    "removeSeries": "Este evento se repite: se quita de todas las semanas.",
+    "fieldTitle": "Título",
+    "fieldDate": "Día",
+    "fieldStart": "Hora de inicio",
+    "fieldEnd": "Hora de fin (opcional)",
+    "fieldAllDay": "Dura todo el día",
+    "fieldMember": "Para",
+    "fieldRepeat": "Repetir cada semana",
+    "save": "Guardar evento",
+    "saved": "Evento guardado.",
+    "readOnly": "Puedes ver el calendario, pero solo el administrador y los integrantes lo cambian.",
+    "errors": {
+      "title": "Escribe el título del evento, de 1 a 100 caracteres.",
+      "date": "Elige un día y una hora válidos.",
+      "range": "La hora de fin debe ser después de la de inicio.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar el calendario.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }

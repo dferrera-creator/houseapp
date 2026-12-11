@@ -18,6 +18,7 @@ export async function AppShell({
   const links = [
     { id: 'semana' as const, href: '/semana', label: tn('plan') },
     { id: 'lista' as const, href: '/lista', label: tn('list') },
+    { id: 'calendario' as const, href: '/calendario', label: tn('calendar') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },
   ];
   return (

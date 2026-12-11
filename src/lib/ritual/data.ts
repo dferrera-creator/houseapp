@@ -51,3 +51,18 @@ export async function itemsOf(supabase: SupabaseClient, listId: string): Promise
     .order('created_at', { ascending: true });
   return (data ?? []) as Item[];
 }
+
+import { eventsForWeek, weekRangeUtc, type EventRow } from '@/lib/ritual/week';
+
+/** Eventos de una semana (7 días desde `start`), con los semanales ya repetidos. */
+export async function loadWeekEvents(supabase: SupabaseClient, householdId: string, start: YMD, tz: string) {
+  const { from, to } = weekRangeUtc(start, tz);
+  const cols = 'id, title, starts_at, ends_at, all_day, member_id, recurrence';
+  const [inRange, weekly] = await Promise.all([
+    supabase.from('events').select(cols).eq('household_id', householdId).gte('starts_at', from).lt('starts_at', to),
+    supabase.from('events').select(cols).eq('household_id', householdId).eq('recurrence', 'weekly').lt('starts_at', to),
+  ]);
+  const byId = new Map<string, EventRow>();
+  for (const e of [...(inRange.data ?? []), ...(weekly.data ?? [])] as EventRow[]) byId.set(e.id, e);
+  return eventsForWeek([...byId.values()], start, tz);
+}
