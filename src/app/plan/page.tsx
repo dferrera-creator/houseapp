@@ -14,6 +14,7 @@ import { planTargetWeek, ymdKey } from '@/lib/ritual/week';
 import { createClient } from '@/lib/supabase/server';
 import { destinatarios, } from './actions';
 import { activeLink } from '@/lib/share/link';
+import { AjustesAvisos } from './AjustesAvisos';
 import { EnlaceCompartido } from './EnlaceCompartido';
 import { EnviarPlan } from './EnviarPlan';
 import { InicioRitual } from './InicioRitual';
@@ -44,6 +45,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
   const weekLabel = t('weekOf', { from: label(target), to: label(addDays(target, 6)) });
   const titles = [t('steps.list'), t('steps.calendar'), t('steps.send')];
   const isAdmin = household.myRole === 'admin';
+  const sent = step === 3 ? await sentWeeks(supabase, household.id) : [];
 
   return (
     <AppShell signedIn current="plan">
@@ -87,11 +89,12 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             <li>{t('summaryList', { n: items.length })}</li>
             <li>{t('summaryEvents', { n: events.length })}</li>
           </ul>
-          <Racha streak={computeStreak(await sentWeeks(supabase, household.id), today)} />
+          <Racha streak={computeStreak(sent, today)} />
           {isAdmin ? (
             <>
               <EnviarPlan weekStart={ymdKey(target)} {...(await destinatarios())} />
               <EnlaceCompartidoServidor />
+              {sent.length > 0 && <AvisosServidor />}
             </>
           ) : (
             <p className="mt-6 text-niebla">{t('onlyAdmin')}</p>
@@ -118,4 +121,9 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
 async function EnlaceCompartidoServidor() {
   const link = await activeLink(await createClient());
   return <EnlaceCompartido url={link?.url ?? null} showKids={link?.showKids ?? false} />;
+}
+
+async function AvisosServidor() {
+  const { data } = await (await createClient()).from('notification_settings').select('auto_send, monday_summary').maybeSingle();
+  return <AjustesAvisos autoSend={data?.auto_send ?? false} mondaySummary={data?.monday_summary ?? true} />;
 }

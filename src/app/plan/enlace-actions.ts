@@ -32,3 +32,17 @@ export async function cambiarNombresMenores(formData: FormData) {
   await supabase.rpc('set_share_link_kids', { p_show: formData.get('show') === 'on' });
   revalidatePath('/plan');
 }
+
+export type AvisosState = { saved?: boolean; error?: string };
+
+export async function guardarAvisos(_prev: AvisosState, formData: FormData): Promise<AvisosState> {
+  const supabase = await asAdmin();
+  if (!supabase) return { error: 'forbidden' };
+  const { error } = await supabase.rpc('set_notification_settings', {
+    p_auto_send: formData.get('auto') === 'on',
+    p_monday_summary: formData.get('monday') === 'on',
+  });
+  if (error) return { error: 'generic' };
+  revalidatePath('/plan');
+  return { saved: true };
+}

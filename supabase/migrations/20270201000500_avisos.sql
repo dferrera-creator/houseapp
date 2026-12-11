@@ -219,5 +219,5 @@ grant execute on function public.get_shared_plan(text) to anon, authenticated;
 grant execute on function public.service_plan_recipients(uuid),
   public.service_record_plan_send(uuid, date, jsonb, jsonb, boolean) to service_role;
 grant select, insert, delete on public.notification_log to service_role;
-grant select on public.notification_settings, public.plan_sends, public.households,
+grant select on public.notification_settings, public.plan_sends, public.households, public.share_links,
   public.household_members to service_role;
