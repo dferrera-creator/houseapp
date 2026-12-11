@@ -28,7 +28,7 @@ export default async function CalendarioPage({ searchParams }: { searchParams: P
   const label = (d: typeof start) => fmt.dateTime(new Date(`${ymdKey(d)}T12:00:00Z`), { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
   return (
-    <AppShell signedIn current="calendario">
+    <AppShell signedIn current="calendario" role={household.myRole}>
       <h1 className="text-titulo-2">{t('title')}</h1>
       <p className="mt-2 text-niebla">{canEdit ? t('lead') : t('readOnly')}</p>
       <nav aria-label={t('weekOf', { from: label(start), to: label(addDays(start, 6)) })} className="mt-4 flex flex-wrap items-center gap-2">

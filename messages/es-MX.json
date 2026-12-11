@@ -228,7 +228,9 @@
     "plan": "Plan",
     "list": "Lista",
     "calendar": "Calendario",
-    "pantry": "Despensa"
+    "pantry": "Despensa",
+    "finance": "Finanzas",
+    "chores": "Tareas"
   },
   "days": {
     "0": "Domingo",
@@ -540,5 +542,89 @@
     "save": "Guardar avisos",
     "saved": "Avisos guardados",
     "error": "No pudimos guardar los avisos. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "finance": {
+    "title": "Finanzas",
+    "lead": "Solo los pagos que se repiten: servicios, renta, colegiatura. No hay que capturar gastos.",
+    "readOnly": "Solo el administrador y los integrantes ven las finanzas.",
+    "monthlyTotal": "Aproximado al mes: {amount}",
+    "withoutAmount": "{count, plural, one {# pago sin monto no se suma.} other {# pagos sin monto no se suman.}}",
+    "empty": "Todavía no hay pagos recurrentes. Agrega el primero, por ejemplo la luz o el internet.",
+    "nothingSoon": "No hay vencimientos en los próximos 30 días.",
+    "listLabel": "Próximos vencimientos",
+    "dueOn": "Vence el {date}",
+    "dueLine": "Vence el {date} · {amount}",
+    "paidOn": "Pagado · {date}",
+    "approx": "≈ {amount}",
+    "noAmount": "Monto variable",
+    "status": {
+      "overdue": "Vencido",
+      "week": "Esta semana",
+      "soon": "En 2 semanas",
+      "later": "Más adelante",
+      "paid": "Pagado"
+    },
+    "markPaid": "Marcar pagado",
+    "markPaidAria": "Marcar {name} como pagado el {date}",
+    "undo": "Deshacer",
+    "undoAria": "Deshacer el pago de {name}",
+    "paidNotice": "Pago marcado.",
+    "add": "Agregar pago",
+    "addTitle": "Nuevo pago recurrente",
+    "edit": "Editar",
+    "editTitle": "Editar {name}",
+    "editAria": "Editar {name}",
+    "remove": "Quitar",
+    "removeAria": "Quitar {name}",
+    "removeTitle": "¿Quitar {name}?",
+    "removeConfirm": "Se quita este pago y su historial.",
+    "suggestions": "Atajos",
+    "fieldName": "Nombre",
+    "fieldAmount": "Monto aproximado en pesos (opcional)",
+    "fieldAmountHint": "Si el recibo cambia cada vez, déjalo vacío.",
+    "fieldFrequency": "Se paga",
+    "fieldDay": "Día del mes",
+    "fieldDayHint": "Si el mes es más corto, se toma el último día.",
+    "fieldMonth": "Mes",
+    "fieldRemind": "Avisar con cuántos días de anticipación",
+    "frequency": {
+      "monthly": "Cada mes",
+      "bimonthly": "Cada dos meses",
+      "annual": "Una vez al año"
+    },
+    "months": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "save": "Guardar pago",
+    "catalog": {
+      "luz": "Luz",
+      "agua": "Agua",
+      "gas": "Gas",
+      "internet": "Internet",
+      "telefono": "Teléfono",
+      "renta": "Renta",
+      "colegiatura": "Colegiatura",
+      "streaming": "Streaming"
+    },
+    "errors": {
+      "name": "Escribe el nombre del pago, de 1 a 80 caracteres.",
+      "amount": "Escribe el monto solo con números, por ejemplo 450 o 450.50.",
+      "day": "El día del mes va de 1 a 31.",
+      "month": "Elige el mes.",
+      "remind": "Los días de anticipación van de 0 a 14.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar las finanzas.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }

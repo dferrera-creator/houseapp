@@ -11,7 +11,7 @@ export default async function HogarPage() {
 
   const t = await getTranslations('household');
   return (
-    <AppShell signedIn current="hogar">
+    <AppShell signedIn current="hogar" role={household.myRole}>
       <h1 className="text-titulo-2">{household.name}</h1>
       <section aria-labelledby="integrantes" className="mt-8">
         <h2 id="integrantes" className="text-titulo-3">

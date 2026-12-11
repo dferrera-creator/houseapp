@@ -48,7 +48,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
   const sent = step === 3 ? await sentWeeks(supabase, household.id) : [];
 
   return (
-    <AppShell signedIn current="plan">
+    <AppShell signedIn current="plan" role={household.myRole}>
       <InicioRitual active={step === 1} />
       <p className="text-ayuda text-niebla" id="progreso">
         {`${t('title')} · ${t('progress', { step, total: TOTAL })}`}

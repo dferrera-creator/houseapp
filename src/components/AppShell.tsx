@@ -8,10 +8,13 @@ export async function AppShell({
   children,
   signedIn = false,
   current,
+  role,
 }: {
   children: React.ReactNode;
   signedIn?: boolean;
-  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar';
+  current?: 'semana' | 'plan' | 'lista' | 'calendario' | 'despensa' | 'hogar' | 'finanzas' | 'tareas';
+  /** El personal de apoyo no ve Finanzas. */
+  role?: 'admin' | 'member' | 'staff';
 }) {
   const t = await getTranslations('common');
   const tn = await getTranslations('nav');
@@ -19,8 +22,10 @@ export async function AppShell({
     { id: 'plan' as const, href: '/plan', label: tn('plan') },
     { id: 'lista' as const, href: '/lista', label: tn('list') },
     { id: 'calendario' as const, href: '/calendario', label: tn('calendar') },
+    { id: 'finanzas' as const, href: '/finanzas', label: tn('finance') },
+    { id: 'tareas' as const, href: '/tareas', label: tn('chores') },
     { id: 'hogar' as const, href: '/hogar', label: tn('members') },
-  ];
+  ].filter((l) => !(l.id === 'finanzas' && role === 'staff'));
   return (
     <>
       <header className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
