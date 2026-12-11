@@ -23,6 +23,7 @@ export const actors = {
   bStaff: { label: 'personal de apoyo de B', userId: U.bStaff },
   outsider: { label: 'persona sin hogar', userId: U.outsider },
   anon: { label: 'anónimo', userId: null },
+  service: { label: 'servicio', userId: null, role: 'service_role' },
 } satisfies Record<string, Actor>;
 
 export const L = { a: id(301), b: id(302) } as const;

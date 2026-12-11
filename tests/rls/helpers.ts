@@ -19,7 +19,7 @@ export async function sudo<T extends Record<string, unknown> = Record<string, un
   return (await getPool().query(sql, params)).rows as T[];
 }
 
-export type Actor = { label: string; userId: string | null };
+export type Actor = { label: string; userId: string | null; role?: 'service_role' };
 
 export type Session = {
   /** Corre una sentencia; si falla, devuelve el código SQLSTATE en `error` sin romper la transacción. */
@@ -31,7 +31,7 @@ export async function as<T>(actor: Actor, fn: (s: Session) => Promise<T>): Promi
   const c = await getPool().connect();
   try {
     await c.query('begin');
-    await c.query(`set local role ${actor.userId ? 'authenticated' : 'anon'}`);
+    await c.query(`set local role ${actor.role ?? (actor.userId ? 'authenticated' : 'anon')}`);
     if (actor.userId) {
       await c.query(`select set_config('request.jwt.claims', $1, true)`, [
         JSON.stringify({ sub: actor.userId, role: 'authenticated' }),
