@@ -28,6 +28,8 @@ export const actors = {
 export const L = { a: id(301), b: id(302) } as const;
 export const I = { a: id(311), b: id(312) } as const;
 export const E = { a: id(321), b: id(322) } as const;
+export const P = { a: id(331), b: id(332) } as const;
+export const S = { a: id(341), b: id(342) } as const;
 
 export async function seed() {
   await sudo('truncate public.invitations, public.household_members, public.households, auth.users cascade');
@@ -66,5 +68,11 @@ export async function seed() {
       `insert into public.onboarding_answers (household_id, household_size, shop_preference, plan_day) values ($1,4,'ambos',0)`,
       [h],
     );
+    await sudo(`insert into public.pantry_items (id, household_id, name, store) values ($1,$2,'Arroz','super')`, [h === H.a ? P.a : P.b, h]);
   }
+  await sudo(`insert into public.member_contacts (member_id, household_id, email) values ($1,$2,'abuela-a@example.com'), ($3,$4,'abuela-b@example.com')`,
+    [M.aPending, H.a, M.bPending, H.b]);
+  await sudo(`insert into public.plan_sends (id, household_id, week_start, sent_by, snapshot, recipient_count) values ($1,$2,'2027-01-04',$3,'{}',1), ($4,$5,'2027-01-04',$6,'{}',1)`,
+    [S.a, H.a, U.aAdmin, S.b, H.b, U.bAdmin]);
 }
+
