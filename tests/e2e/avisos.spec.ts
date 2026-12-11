@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { newHousehold, t } from './helpers';
+import { newHousehold, t, waitForMail } from './helpers';
 
 test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar al desactivarlo', async ({ page, browser }) => {
-  await newHousehold(page, 'Rosa', { kids: [{ name: 'Sofía', age: 7 }] });
+  const adminEmail = await newHousehold(page, 'Rosa', { kids: [{ name: 'Sofía', age: 7 }] });
   await page.getByRole('link', { name: t.nav.plan }).click();
   await page.getByRole('link', { name: t.plan.continue }).click();
   await expect(page.getByRole('heading', { level: 1, name: t.plan.steps.calendar })).toBeVisible();
@@ -20,6 +20,9 @@ test('el enlace muestra el plan sin sesión, oculta menores, y deja de funcionar
 
   const url = (await page.getByTestId('enlace-url').textContent())!.trim();
   expect(url).toMatch(/\/p\/[A-Za-z0-9_-]{32}$/);
+
+  // El correo lleva el mismo enlace.
+  expect(await waitForMail(adminEmail, 'Dentista de Sofía')).toContain(url);
 
   // Una persona sin cuenta ni sesión abre el enlace.
   const guest = await browser.newContext({ viewport: page.viewportSize() ?? undefined });

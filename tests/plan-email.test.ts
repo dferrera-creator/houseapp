@@ -40,3 +40,27 @@ describe('correo del plan', () => {
     expect(empty.text).toContain('No hay eventos.');
   });
 });
+
+describe('enlace y tipos de aviso', () => {
+  const url = 'https://casa.example/p/abc123';
+  it('el correo del plan lleva el enlace en texto y en HTML, escapado', () => {
+    const m = buildPlanEmail(snap, 'Rosa', tr, day, 'x', { link: `${url}?a=1&b=2` });
+    expect(m.text).toContain(`${url}?a=1&b=2`);
+    expect(m.html).toContain(`href="${url}?a=1&amp;b=2"`);
+  });
+  it('sin enlace no aparece ningún vínculo', () => {
+    const m = buildPlanEmail(snap, 'Rosa', tr, day, 'x');
+    expect(m.html).not.toContain('<a ');
+    expect(m.text).not.toContain('http');
+  });
+  it('el resumen del lunes tiene su propio asunto y saludo', () => {
+    const m = buildPlanEmail(snap, 'Rosa', tr, day, 'x', { kind: 'monday', link: url });
+    expect(m.subject).toBe('Esta semana en Casa <Pérez>');
+    expect(m.text).toContain('Buen lunes, Rosa.');
+  });
+  it('el envío automático avisa que salió solo', () => {
+    const m = buildPlanEmail(snap, 'Rosa', tr, day, 'x', { kind: 'auto' });
+    expect(m.text).toContain('se envió solo');
+    expect(m.subject).toBe('Plan de Casa <Pérez>: semana del x');
+  });
+});

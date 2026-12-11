@@ -18,7 +18,10 @@ export function buildPlanEmail(
   t: Tr,
   dayLabel: (date: string) => string,
   weekLabel: string,
+  opts: { kind?: 'plan' | 'monday' | 'auto'; link?: string | null } = {},
 ) {
+  const kind = opts.kind ?? 'plan';
+  const link = opts.link ?? null;
   const stores = (['tianguis', 'super'] as const).map((s) => ({
     name: t(`stores.${s}`),
     items: snap.items.filter((i) => i.store === s),
@@ -26,10 +29,17 @@ export function buildPlanEmail(
   const days = [...new Set([...snap.events.map((e) => e.date), ...snap.cultural.map((c) => c.date)])].sort();
   const itemLine = (i: PlanSnapshot['items'][number]) => (i.quantity ? `${i.name} (${i.quantity})` : i.name);
 
-  const subject = t('email.subject', { household: snap.household, week: weekLabel });
-  const intro = t('email.intro', { name: recipient, week: weekLabel });
+  const subject =
+    kind === 'monday'
+      ? t('email.mondaySubject', { household: snap.household })
+      : t('email.subject', { household: snap.household, week: weekLabel });
+  const intro =
+    kind === 'monday'
+      ? t('email.mondayIntro', { name: recipient, week: weekLabel })
+      : t('email.intro', { name: recipient, week: weekLabel });
+  const note = kind === 'auto' ? t('email.autoNote') : null;
 
-  const textParts: string[] = [intro, '', t('email.listTitle').toUpperCase()];
+  const textParts: string[] = [intro, ...(note ? ['', note] : []), '', t('email.listTitle').toUpperCase()];
   for (const s of stores) {
     if (s.items.length === 0) continue;
     textParts.push('', s.name, ...s.items.map((i) => `- ${itemLine(i)}`));
@@ -42,6 +52,7 @@ export function buildPlanEmail(
     for (const c of snap.cultural.filter((x) => x.date === d)) textParts.push(`* ${c.name}`);
     for (const e of snap.events.filter((x) => x.date === d)) textParts.push(`- ${e.label} ${e.title} (${e.who})`);
   }
+  if (link) textParts.push('', t('email.viewLink', { url: link }));
   textParts.push('', t('email.footer', { household: snap.household }));
 
   const li = (s: string) => `<li style="margin:2px 0">${esc(s)}</li>`;
@@ -50,6 +61,7 @@ export function buildPlanEmail(
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#14201E;background:#F7F9F7;padding:20px;max-width:560px;margin:auto">',
     `<h1 style="font-size:22px;color:#0F4C45;margin:0 0 12px">${esc(subject)}</h1>`,
     `<p>${esc(intro)}</p>`,
+    note ? `<p style="color:#5A6B68">${esc(note)}</p>` : '',
     h(t('email.listTitle')),
     snap.items.length === 0 ? `<p>${esc(t('email.noItems'))}</p>` : '',
     ...stores
@@ -64,6 +76,9 @@ export function buildPlanEmail(
           ...snap.events.filter((x) => x.date === d).map((e) => li(`${e.label} ${e.title} (${e.who})`)),
         ].join('')}</ul>`,
     ),
+    link
+      ? `<p style="margin-top:20px"><a href="${esc(link)}" style="color:#0F4C45;font-weight:bold">${esc(t('email.viewLinkText'))}</a></p>`
+      : '',
     `<p style="margin-top:24px;color:#5A6B68;font-size:14px">${esc(t('email.footer', { household: snap.household }))}</p>`,
     '</div>',
   ].join('');

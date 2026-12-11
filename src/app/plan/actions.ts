@@ -71,7 +71,7 @@ export async function enviarPlan(_prev: EnviarState, formData: FormData): Promis
     p_snapshot_public: scrubbed,
   });
   if (error) return { error: error.code === '42501' ? t('plan.errors.forbidden') : t('plan.errors.generic') };
-  await ensureLink(supabase);
+  const link = await ensureLink(supabase);
   const recipients = ((data ?? []) as Recipient[]).filter((r) => r.email);
 
   const fmt = await getFormatter();
@@ -80,7 +80,7 @@ export async function enviarPlan(_prev: EnviarState, formData: FormData): Promis
   const weekLabel = t('plan.weekRange', { from: short(parsed.data.week), to: short(ymdKey(addDays(start, 6))) });
   const tr = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
 
-  const mails = recipients.map((r) => ({ to: r.email!, ...buildPlanEmail(snapshot, r.name, tr, day, weekLabel) }));
+  const mails = recipients.map((r) => ({ to: r.email!, ...buildPlanEmail(snapshot, r.name, tr, day, weekLabel, { link: link?.url }) }));
   const result = await sendMails(mails);
   const failedNames = recipients.filter((r) => result.failed.includes(r.email!)).map((r) => r.name);
   const sentNames = recipients.filter((r) => result.sent.includes(r.email!)).map((r) => r.name);

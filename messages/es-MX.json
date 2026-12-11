@@ -493,7 +493,12 @@
     "weekTitle": "La semana",
     "noItems": "No hay nada en la lista.",
     "noEvents": "No hay eventos.",
-    "footer": "Enviado desde Casa en orden por la administración de {household}."
+    "footer": "Enviado desde Casa en orden por la administración de {household}.",
+    "viewLink": "Verlo en el teléfono, sin iniciar sesión: {url}",
+    "viewLinkText": "Ver el plan en el teléfono",
+    "mondaySubject": "Esta semana en {household}",
+    "mondayIntro": "Buen lunes, {name}. Esto es lo que viene en la semana del {week}.",
+    "autoNote": "Este plan se envió solo, como lo dejó la administración el domingo por la noche."
   },
   "share": {
     "aKid": "un peque",
