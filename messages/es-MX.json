@@ -841,5 +841,144 @@
       "forbidden": "Tu cuenta no tiene acceso al asistente.",
       "failed": "No pudimos obtener una respuesta. Inténtalo de nuevo."
     }
+  },
+  "pets": {
+    "title": "Mascotas",
+    "lead": "Fichas, vacunas, consultas y todo lo que necesitan, en un solo lugar.",
+    "readOnly": "Puedes ver las fichas de las mascotas; solo el administrador y los integrantes las cambian.",
+    "empty": {
+      "title": "Aún no hay mascotas",
+      "body": "Agrega a tu primera mascota para llevar sus vacunas, consultas y próximos cuidados."
+    },
+    "add": "Agregar mascota",
+    "addTitle": "Nueva mascota",
+    "edit": "Editar mascota",
+    "editTitle": "Editar a {name}",
+    "remove": "Quitar mascota",
+    "removeTitle": "¿Quitar a {name}?",
+    "removeConfirm": "Se borran su ficha y todo su historial de cuidados. No se puede deshacer.",
+    "save": "Guardar mascota",
+    "open": "Ver ficha de {name}",
+    "back": "Todas las mascotas",
+    "species": {
+      "perro": "Perro",
+      "gato": "Gato",
+      "ave": "Ave",
+      "pez": "Pez",
+      "conejo": "Conejo",
+      "otro": "Otra"
+    },
+    "sex": {
+      "macho": "Macho",
+      "hembra": "Hembra",
+      "desconocido": "No lo sé"
+    },
+    "fields": {
+      "name": "Nombre",
+      "species": "Especie",
+      "breed": "Raza (opcional)",
+      "sex": "Sexo",
+      "birth": "Fecha de nacimiento (opcional)",
+      "color": "Color (opcional)",
+      "neutered": "Está esterilizada o esterilizado",
+      "microchip": "Microchip (opcional)",
+      "vetName": "Veterinario o clínica (opcional)",
+      "vetPhone": "Teléfono del veterinario (opcional)",
+      "food": "Alimentación (opcional)",
+      "notes": "Notas (opcional)"
+    },
+    "age": {
+      "years": "{count, plural, one {# año} other {# años}}",
+      "months": "{count, plural, one {# mes} other {# meses}}",
+      "newborn": "Menos de un mes",
+      "unknown": "Edad sin registrar"
+    },
+    "profile": {
+      "title": "Ficha",
+      "sex": "Sexo",
+      "birth": "Nacimiento",
+      "color": "Color",
+      "neutered": "Esterilización",
+      "neuteredYes": "Sí",
+      "neuteredNo": "No",
+      "microchip": "Microchip",
+      "food": "Alimentación",
+      "vet": "Veterinario",
+      "call": "Llamar a {name}",
+      "notes": "Notas",
+      "none": "Sin registrar"
+    },
+    "care": {
+      "title": "Próximos cuidados",
+      "all": "Cuidados pendientes",
+      "none": "Sin cuidados pendientes. Cuando registres una vacuna o un baño con próxima fecha, aparecerá aquí.",
+      "dueOn": "{date}",
+      "overdue": "{count, plural, one {Venció hace # día} other {Venció hace # días}}",
+      "today": "Es hoy",
+      "inDays": "{count, plural, one {Falta # día} other {Faltan # días}}",
+      "state": {
+        "overdue": "Vencido",
+        "soon": "Pronto",
+        "later": "Más adelante"
+      },
+      "forPet": "{pet}: {title}",
+      "noneShort": "Sin cuidados pendientes"
+    },
+    "kinds": {
+      "vacuna": "Vacuna",
+      "desparasitacion": "Desparasitación",
+      "consulta": "Consulta",
+      "medicamento": "Medicamento",
+      "peso": "Peso",
+      "bano": "Baño o estética",
+      "otro": "Otro"
+    },
+    "history": {
+      "title": "Historial",
+      "empty": "Todavía no hay registros. Anota la última vacuna, el peso o una consulta para empezar.",
+      "done": "{date}",
+      "weight": "{kg} kg",
+      "cost": "Costo: {amount}",
+      "by": "{date}"
+    },
+    "record": {
+      "add": "Registrar cuidado",
+      "addTitle": "Nuevo registro",
+      "editTitle": "Editar registro",
+      "edit": "Editar",
+      "editAria": "Editar {title}",
+      "remove": "Quitar",
+      "removeAria": "Quitar {title}",
+      "removeTitle": "¿Quitar este registro?",
+      "removeConfirm": "Se quita de su historial.",
+      "save": "Guardar registro",
+      "kind": "Tipo",
+      "title": "Qué se hizo",
+      "titleHint": "Por ejemplo: Rabia, antipulgas, revisión anual.",
+      "date": "Fecha",
+      "next": "Próxima fecha (opcional)",
+      "nextHint": "Te avisamos en “Próximos cuidados”.",
+      "weight": "Peso en kilos",
+      "cost": "Costo en pesos (opcional)",
+      "notes": "Notas (opcional)"
+    },
+    "weight": {
+      "title": "Peso",
+      "latest": "Último: {kg} kg",
+      "chart": "Gráfica del peso de {name}",
+      "need": "Registra al menos dos pesos para ver la gráfica."
+    },
+    "errors": {
+      "name": "Escribe el nombre de la mascota, de 1 a 40 caracteres.",
+      "species": "Elige una especie de la lista.",
+      "birth": "Elige una fecha de nacimiento que no sea futura.",
+      "title": "Escribe qué se hizo, de 1 a 80 caracteres.",
+      "date": "Elige una fecha válida.",
+      "next": "La próxima fecha no puede ser anterior a la fecha del registro.",
+      "weight": "Escribe el peso en kilos, por ejemplo 12.5.",
+      "cost": "Escribe el costo solo con números, por ejemplo 450 o 450.50.",
+      "forbidden": "Solo el administrador y los integrantes pueden cambiar las mascotas.",
+      "generic": "No pudimos guardar el cambio. Revisa tu conexión e inténtalo de nuevo."
+    }
   }
 }

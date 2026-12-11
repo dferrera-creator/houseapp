@@ -61,3 +61,22 @@ export function ProgressBar({ pct, tone = 'neutral', label, className = '' }: { 
     </div>
   );
 }
+
+/** Línea simple de una serie (por ejemplo el peso). Los valores exactos van siempre en texto aparte. */
+export function Sparkline({ points, label, width = 320, height = 96 }: { points: number[]; label: string; width?: number; height?: number }) {
+  if (points.length < 2) return null;
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const span = max - min || 1;
+  const pad = 8;
+  const xy = points.map((v, i) => [pad + (i / (points.length - 1)) * (width - 2 * pad), height - pad - ((v - min) / span) * (height - 2 * pad)] as const);
+  const line = xy.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const area = `${line} L${xy.at(-1)![0].toFixed(1)} ${height - pad} L${xy[0]![0].toFixed(1)} ${height - pad} Z`;
+  return (
+    <svg role="img" aria-label={label} viewBox={`0 0 ${width} ${height}`} className="h-24 w-full max-w-sm">
+      <path d={area} fill="#ddefea" />
+      <path d={line} fill="none" stroke="#0f4c45" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === xy.length - 1 ? 4.5 : 3} fill={i === xy.length - 1 ? '#f5a524' : '#0f4c45'} />)}
+    </svg>
+  );
+}
