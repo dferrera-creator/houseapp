@@ -36,7 +36,7 @@ export function EntrarForm({ siguiente, initialError }: { siguiente: string; ini
           <Button type="submit" name="intent" value="verify" variant="accion" pending={pending}>
             {t('confirmCode')}
           </Button>
-          <div className="flex flex-wrap gap-3">
+          <div className="-ms-2 flex flex-wrap gap-3">
             <Button type="submit" name="intent" value="request" variant="discreto" formNoValidate>
               {t('resendCode')}
             </Button>

@@ -38,7 +38,7 @@ export default async function HogarPage() {
                   className="size-4 shrink-0 rounded-full"
                   style={{ backgroundColor: m.color_index ? `var(--integrante-${m.color_index})` : 'var(--niebla)' }}
                 />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-48 flex-1">
                   <p className="font-semibold">
                     {m.display_name}
                     {isMe && <span className="ms-2 font-normal text-niebla">{t('you')}</span>}
