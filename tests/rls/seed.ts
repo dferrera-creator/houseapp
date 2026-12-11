@@ -25,6 +25,10 @@ export const actors = {
   anon: { label: 'anónimo', userId: null },
 } satisfies Record<string, Actor>;
 
+export const L = { a: id(301), b: id(302) } as const;
+export const I = { a: id(311), b: id(312) } as const;
+export const E = { a: id(321), b: id(322) } as const;
+
 export async function seed() {
   await sudo('truncate public.invitations, public.household_members, public.households, auth.users cascade');
   for (const [k, v] of Object.entries(U)) {
@@ -43,6 +47,24 @@ export async function seed() {
       `insert into public.household_members (id, household_id, user_id, display_name, role, color_index)
        values ($1,$2,$3,$4,$5,$6)`,
       [mid, hid, uid, `Persona ${mid.slice(-3)}`, role, color],
+    );
+  }
+  for (const [h, l, i, e, m] of [
+    [H.a, L.a, I.a, E.a, M.aMember],
+    [H.b, L.b, I.b, E.b, M.bMember],
+  ] as const) {
+    await sudo(`insert into public.shopping_lists (id, household_id, week_start) values ($1,$2,'2027-01-04')`, [l, h]);
+    await sudo(
+      `insert into public.shopping_items (id, household_id, list_id, name, store) values ($1,$2,$3,'Jitomate','tianguis')`,
+      [i, h, l],
+    );
+    await sudo(
+      `insert into public.events (id, household_id, title, starts_at, member_id) values ($1,$2,'Escuela','2027-01-04T14:00:00Z',$3)`,
+      [e, h, m],
+    );
+    await sudo(
+      `insert into public.onboarding_answers (household_id, household_size, shop_preference, plan_day) values ($1,4,'ambos',0)`,
+      [h],
     );
   }
 }
